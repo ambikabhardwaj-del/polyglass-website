@@ -6245,6 +6245,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function prod(name){var sl=DATA.slug[name];var p=sl&&PRODS&&PRODS[sl];return {name:name,slug:sl||'',img:p&&p.img||'',type:p&&p.t||'',href:sl?'#/product/'+sl:''}}
 function pslug(sl){var p=PRODS&&PRODS[sl];return {name:p&&p.n||sl,slug:sl,img:p&&p.img||'',type:p&&p.t||'',href:'#/product/'+sl}}
 function deckMat(){var d=DATA.decks.filter(function(x){return x.t===S.deck})[0];return d?d.m:''}
+function deckTempMOAs(){if(DATA.deckTemp[S.deck])return DATA.deckTemp[S.deck];var m=deckMat(),k=m==='LWIC'?'Lightweight Insulating Concrete - LWIC':m==='Steel'?'Steel':m==='Wood'?'Plywood':m==='Concrete'?'Structural Concrete':m;return DATA.deckTemp[k]||DATA.deckTemp['Unspecified']||[]}
 function logicMat(){var m=deckMat();if(m==='Steel'||m==='Wood'||m==='Concrete')return m;return 'Concrete'}
 function logicRows(){var m=logicMat(),t=S.temp||'None',i=S.insMOA||'None',c=S.cbMOA||'None';var cn=c==='Mechanically Attached'?'Mechanically':c;return DATA.logic.filter(function(r){return r[0]===m&&r[1]===t&&r[2]===i&&r[3]===cn})}
 function baseMOAs(){var rows=logicRows(),out=[];rows.forEach(function(r){if(out.indexOf(r[4])<0)out.push(r[4])});return out}
@@ -6407,7 +6408,7 @@ function fastField(f,cur){return field('Fastener',dd(f,slugItems((FASTENERS[logi
 function foamField(f,cur){return field('Foam adhesive',dd(f,slugItems(FOAM.map(function(x){return [x[0],x[1],'']})),cur,'Select an adhesive'))}
 var PANELS={
  deck:function(){return head(1,'Deck','The deck is the structure the roof is built on. It decides which attachment methods are allowed above it.')+field('Select a material',dd('deck',DATA.decks.map(function(d){return {v:d.t,label:d.t,sub:d.m+' deck',sw:d.m==='Steel'?'#aab2b8':d.m==='Wood'?'#cfa468':d.m==='Gypsum'?'#e3ded2':'#c2bdb2'}}),S.deck,'Select a deck'))},
- temp:function(){var moas=DATA.deckTemp[S.deck]||[],h=head(2,'Vapor Retarder','Optional. A vapor retarder over the deck limits moisture drive and can serve as a temporary roof while the system goes in. Options follow the SPARC deck table for a '+esc(S.deck)+' deck.');
+ temp:function(){var moas=deckTempMOAs(),h=head(2,'Vapor Retarder','Optional. A vapor retarder over the deck limits moisture drive and can serve as a temporary roof while the system goes in. Options follow the SPARC deck table for a '+esc(S.deck)+' deck.');
   h+=field('Select an attachment',dd('temp',moaItems(moas),S.temp,'Select an attachment'));
   if(S.temp&&S.temp!=='None'){var items=[];Object.keys(DATA.tempProducts[S.temp]||{}).forEach(function(tk){items=items.concat(prodItems(DATA.tempProducts[S.temp][tk],tk==='Self Adhered'?'Self-adhered sheets':tk+' sheets'))});h+=field('Select a material',dd('tempProd',items,S.tempProd,'Select a sheet'))+docs(S.tempProd)}
   if(S.temp==='None')h+=note('No vapor retarder. The membrane rules will treat the deck as bare.');

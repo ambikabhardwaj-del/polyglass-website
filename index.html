@@ -1312,110 +1312,161 @@ html.pg-phone #view .v-card .v-tile .v-noimg{position:absolute;left:0;right:0;to
 }
 </style>
 <style id="pg-build-css">
-/* ===== Build a System: roofing configurator (prototype) ===== */
-.bd{--bd-line:rgba(0,106,108,.16);--bd-card:#fff;--bd-sand:var(--sand);font-family:var(--body);color:var(--ink)}
+/* ===== Build a System: roofing configurator (prototype v2) ===== */
+.bd{--bd-line:rgba(0,106,108,.16);--bd-card:#fff;font-family:var(--body);color:var(--ink);position:relative}
 .bd *{box-sizing:border-box}
-.bd .v-head{padding-bottom:3vh!important}
-.bd-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:10px}
-.bd-stack,.bd-flow{min-width:0}
-.bd-stack{position:sticky;top:96px;background:var(--bd-card);border:1.5px solid var(--bd-line);border-radius:22px;padding:18px 18px 14px;min-height:420px;overflow:hidden}
-.bd-stack-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.bd-stack-h b{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:1.1rem;letter-spacing:.02em}
-.bd-stack-h small{font-size:.74rem;color:rgba(0,106,108,.65)}
-.bd-tog{display:inline-flex;gap:4px;padding:3px;border-radius:99px;background:rgba(0,106,108,.08)}
-.bd-tog button{border:0;background:none;font:inherit;font-size:.74rem;font-weight:700;padding:7px 12px;border-radius:99px;color:var(--ink);cursor:pointer}
-.bd-tog button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.bd-svg{display:block;width:100%;height:auto;margin-top:8px}
-.bd-svg text{font-family:var(--body);font-size:11px;fill:var(--ink)}
-.bd-svg .bd-lbl{cursor:pointer}
-.bd-svg .bd-lbl tspan.n{font-weight:700}
-.bd-svg .bd-lbl tspan.s{fill:rgba(0,106,108,.65);font-size:9.5px}
-.bd-layer{transition:transform .9s cubic-bezier(.2,.7,.2,1);cursor:pointer}
-.bd-layer.hi .face{filter:brightness(1.06)}
-.bd-layer.hi .edge{stroke:var(--orange);stroke-width:1.6}
-.bd-lead{stroke:rgba(0,106,108,.45);stroke-width:1;fill:none;transition:stroke .3s}
-.bd-lead.hi{stroke:var(--orange);stroke-width:1.5}
-.bd-empty{font-size:.86rem;color:rgba(0,106,108,.7);padding:30px 10px;text-align:center}
-.bd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.72rem;color:rgba(0,106,108,.75)}
-.bd-legend span{display:inline-flex;align-items:center;gap:6px}
-.bd-legend i{width:14px;height:9px;border-radius:3px;display:inline-block}
-@media (prefers-reduced-motion:reduce){.bd-layer{transition:none}}
-
-.bd-flow{scroll-margin-top:92px}
-.bd-steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}
-.bd-steps::-webkit-scrollbar{display:none}
-.bd-steps button{flex:none;border:1px solid var(--bd-line);background:none;font:inherit;font-size:.74rem;font-weight:700;padding:8px 12px;border-radius:99px;color:rgba(0,106,108,.7);cursor:pointer;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
-.bd-steps button i{font-style:normal;width:18px;height:18px;border-radius:50%;background:rgba(0,106,108,.1);display:inline-grid;place-items:center;font-size:.66rem}
-.bd-steps button.cur{background:var(--ink);color:#fff;border-color:var(--ink)}
-.bd-steps button.cur i{background:rgba(255,255,255,.2)}
-.bd-steps button.done i{background:var(--orange);color:#fff}
-.bd-steps button:disabled{opacity:.45;cursor:default}
-.bd-panel{background:var(--bd-card);border:1.5px solid var(--bd-line);border-radius:22px;padding:clamp(18px,2.6vw,30px)}
-.bd-panel .bd-k{font-family:var(--hand);font-size:1.25rem;color:var(--ink);opacity:.8}
-.bd-panel h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1;margin:4px 0 8px;letter-spacing:-.005em}
-.bd-panel .bd-p{font-size:.92rem;line-height:1.6;color:rgba(0,106,108,.85);max-width:62ch;margin:0 0 16px}
-.bd-group{margin:18px 0 0}
-.bd-group>label,.bd-gl{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,106,108,.65);margin-bottom:8px;font-weight:700}
-.bd-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.bd-opts.wide{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.bd-opt{text-align:left;border:1.5px solid var(--bd-line);background:var(--paper);border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;display:grid;gap:3px;transition:border-color .2s,background .2s,transform .2s}
-.bd-opt:hover{border-color:rgba(0,106,108,.45)}
-.bd-opt[aria-pressed="true"]{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
-.bd-opt b{font-size:.9rem;font-weight:700;line-height:1.25}
-.bd-opt small{font-size:.74rem;color:rgba(0,106,108,.65);line-height:1.35}
-.bd-opt:disabled{opacity:.4;cursor:not-allowed}
-.bd-prod{grid-template-columns:56px 1fr;align-items:center;column-gap:12px}
-.bd-prod .bd-img{grid-row:span 3;width:56px;height:64px;display:grid;place-items:center;background:#fff;border-radius:10px;border:1px solid var(--bd-line);overflow:hidden}
-.bd-prod .bd-img img{max-width:48px;max-height:56px;object-fit:contain}
-.bd-prod .bd-img span{font-family:var(--disp);font-size:1.2rem;font-weight:700;color:rgba(0,106,108,.3)}
-.bd-prod em{font-style:normal;font-size:.68rem;color:var(--orange);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.bd-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.bd-row label{display:grid;gap:5px;font-size:.74rem;color:rgba(0,106,108,.7);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.bd input[type=text],.bd input[type=email],.bd select,.bd textarea{font:inherit;font-size:.92rem;padding:11px 13px;border-radius:12px;border:1.5px solid var(--bd-line);background:#fff;color:var(--ink);min-width:0}
+.bd-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 0 18px}
+.bd-kick{font-family:var(--hand);font-size:1.25rem;opacity:.8}
+.bd-h1{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:-.005em;font-size:clamp(2.4rem,5vw,4.4rem);line-height:.92;margin:4px 0 0}
+.bd-h1 em{font-style:normal;color:var(--orange)}
+/* progress rail */
+.bd-railw{margin:6px 0 22px;overflow-x:auto;scrollbar-width:none}
+.bd-railw::-webkit-scrollbar{display:none}
+.bd-rail{list-style:none;margin:0;padding:0;display:flex;min-width:860px}
+.bd-rail li{flex:1;position:relative;text-align:center}
+.bd-rail li::before,.bd-rail li::after{content:"";position:absolute;top:13px;height:2px;background:rgba(0,106,108,.16);width:50%}
+.bd-rail li::before{left:0}.bd-rail li::after{right:0}
+.bd-rail li:first-child::before,.bd-rail li:last-child::after{display:none}
+.bd-rail li.reached::before{background:var(--orange)}
+.bd-rail li.done::after{background:var(--orange)}
+.bd-rail button{position:relative;z-index:1;border:0;background:none;font:inherit;color:rgba(0,106,108,.55);cursor:pointer;display:grid;justify-items:center;gap:7px;padding:0 4px;font-size:.74rem;font-weight:600;width:100%}
+.bd-rail button:disabled{cursor:default}
+.bd-rail button i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid rgba(0,106,108,.2);display:grid;place-items:center;font-size:.7rem;font-weight:800;color:rgba(0,106,108,.55);transition:all .25s}
+.bd-rail li.reached button i{border-color:var(--orange);background:var(--orange);color:#fff}
+.bd-rail li.cur button{color:var(--ink)}
+.bd-rail li.cur button i{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px rgba(0,106,108,.15)}
+/* layout */
+.bd-top.wide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.bd-top{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);align-items:start}
+.bd-left{min-width:0}
+.bd-ctl{min-height:380px}
+.bd-st{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1;margin:2px 0 10px}
+.bd-p{font-size:.9rem;line-height:1.6;color:rgba(0,106,108,.85);margin:0 0 18px}
+.bd-f{margin:16px 0 0}
+.bd-fl{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,106,108,.65);margin-bottom:7px;font-weight:800}
+.bd-row{display:flex;gap:12px;flex-wrap:wrap}
+.bd-row>.bd-f{flex:1 1 120px;margin-top:14px}
+.bd select,.bd input[type=text],.bd input[type=email],.bd textarea{font:inherit;font-size:.9rem;padding:11px 13px;border-radius:12px;border:1.5px solid var(--bd-line);background:#fff;color:var(--ink);width:100%;min-width:0}
 .bd select{appearance:auto}
-.bd input:focus,.bd select:focus,.bd textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
-.bd-issue{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;font-size:.86rem;line-height:1.5;margin:14px 0 0;background:rgba(247,148,29,.12);border:1px solid rgba(247,148,29,.4)}
-.bd-issue.block{background:rgba(155,44,31,.08);border-color:rgba(155,44,31,.35);color:#7a2418}
-.bd-issue.ok{background:rgba(0,106,108,.07);border-color:var(--bd-line)}
-.bd-issue i{font-style:normal;font-weight:800;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:.8rem}
-.bd-issue.block i{background:#9b2c1f}.bd-issue.ok i{background:var(--ink)}
-.bd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--bd-line);flex-wrap:wrap}
-.bd-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:30px;background:var(--ink);color:#fff;font-weight:700;font-size:.84rem;border:0;cursor:pointer;font-family:var(--body);transition:background .25s,color .25s;text-decoration:none}
-.bd-btn:hover{background:var(--orange)}
+.bd input:focus,.bd select:focus,.bd textarea:focus,.bd-dd-b:focus{outline:2px solid var(--orange);outline-offset:1px}
+.bd-docs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.8rem}
+.bd-docs a{color:var(--orange);font-weight:700;text-decoration:underline;text-decoration-color:rgba(247,148,29,.4)}
+.bd-fine{font-size:.76rem;color:rgba(0,106,108,.65);line-height:1.5;margin-top:10px}
+/* dropdown */
+.bd-dd{position:relative}
+.bd-dd-b{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--bd-line);border-radius:12px;padding:9px 12px;cursor:pointer;transition:border-color .2s}
+.bd-dd-b:hover,.bd-dd.open .bd-dd-b{border-color:rgba(0,106,108,.5)}
+.bd-dd-b span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-dd-b .ph{color:rgba(0,106,108,.5);font-weight:500}
+.bd-dd-b i{width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none;margin-right:4px}
+.bd-dd.open .bd-dd-b i{transform:rotate(225deg) translateY(-3px)}
+.bd-th{flex:none;width:30px;height:30px;border-radius:8px;background:#f1efe8;border:1px solid var(--bd-line);display:grid;place-items:center;overflow:hidden}
+.bd-th img{max-width:26px;max-height:26px;object-fit:contain}
+.bd-dd-m{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1.5px solid var(--bd-line);border-radius:14px;box-shadow:0 24px 50px -20px rgba(0,60,62,.4);max-height:330px;overflow:auto;padding:6px}
+.bd-dd.open .bd-dd-m{display:block}
+.bd-dd-g{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:rgba(0,106,108,.55);padding:10px 10px 4px}
+.bd-dd-i{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;background:none;border:0;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.bd-dd-i:hover{background:rgba(0,106,108,.07)}
+.bd-dd-i.on{background:rgba(247,148,29,.14)}
+.bd-dd-i span{display:grid;gap:1px;min-width:0}
+.bd-dd-i b{font-size:.88rem;font-weight:700}
+.bd-dd-i small{font-size:.72rem;color:rgba(0,106,108,.65)}
+/* notes */
+.bd-note{padding:11px 14px;border-radius:12px;font-size:.84rem;line-height:1.5;margin:14px 0 0;background:rgba(0,106,108,.07);border:1px solid var(--bd-line)}
+.bd-note.warn{background:rgba(247,148,29,.12);border-color:rgba(247,148,29,.45)}
+.bd-note.block{background:rgba(155,44,31,.08);border-color:rgba(155,44,31,.35);color:#7a2418}
+.bd-note.ok{background:rgba(0,106,108,.07)}
+.bd-link{background:none;border:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer;padding:0}
+/* nav */
+.bd-nav{display:flex;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--bd-line)}
+.bd-nav .bd-btn:last-child{margin-left:auto}
+.bd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:30px;background:var(--orange);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;border:0;cursor:pointer;font-family:var(--body);transition:background .25s,color .25s;text-decoration:none}
+.bd-btn:hover{background:var(--ink)}
 .bd-btn.ghost{background:none;color:var(--ink);border:1.5px solid rgba(0,106,108,.3)}
 .bd-btn.ghost:hover{background:rgba(0,106,108,.08)}
-.bd-btn:disabled{opacity:.4;cursor:not-allowed;background:var(--ink)}
-.bd-sum{display:grid;gap:4px;margin-top:14px;font-size:.84rem}
-.bd-sum div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--bd-line)}
-.bd-sum div span:first-child{color:rgba(0,106,108,.65)}
-.bd-sum div span:last-child{text-align:right;font-weight:600}
+.bd-btn.sm{padding:9px 16px;font-size:.72rem}
+.bd-btn:disabled{opacity:.4;cursor:not-allowed;background:var(--orange)}
+/* stage */
+.bd-stage{position:sticky;top:92px;background:#fff;border:1.5px solid var(--bd-line);border-radius:26px;padding:18px 22px 14px;min-height:540px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(0,60,62,.35)}
+.bd-stage-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bd-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:rgba(0,106,108,.75)}
+.bd-meta span{padding:6px 11px;border-radius:99px;background:rgba(0,106,108,.07)}
+.bd-meta span b{color:var(--ink)}
+.bd-meta span.iss{background:rgba(155,44,31,.1);color:#7a2418;font-weight:700}
+.bd-badge{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;color:rgba(0,106,108,.55);white-space:pre}
+.bd-art{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0}
+.bd-svg{display:block;width:100%;height:auto;max-height:66vh}
+.bd-svg text{font-family:var(--body);fill:var(--ink)}
+.bd-svg .bd-lbl{cursor:pointer}
+.bd-svg .bd-lbl tspan.n{font-weight:800}
+.bd-svg .bd-lbl tspan.s{fill:rgba(0,106,108,.62)}
+.bd-layer{transition:transform .9s cubic-bezier(.2,.7,.2,1);cursor:pointer;transform-box:fill-box;transform-origin:center}
+.bd-layer.bd-in{animation:bdDrop .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bdDrop{from{opacity:0;translate:0 -70px}to{opacity:1;translate:0 0}}
+.bd-layer.hi{filter:brightness(1.07) drop-shadow(0 0 6px rgba(247,148,29,.6))}
+.bd-lead{stroke:rgba(0,106,108,.4);stroke-width:1;fill:none;transition:stroke .3s}
+.bd-leadp{fill:rgba(0,106,108,.5)}
+.bd-lead.hi{stroke:var(--orange);stroke-width:1.6}.bd-leadp.hi{fill:var(--orange)}
+.bd-lbl.hi tspan.n{fill:var(--orange)}
+.bd-empty{display:grid;gap:6px;text-align:center;color:rgba(0,106,108,.7);font-size:.9rem;padding:60px 20px}
+.bd-empty b{font-family:var(--disp);text-transform:uppercase;font-size:1.6rem;color:var(--ink)}
+.bd-stage-f{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--bd-line);padding-top:12px}
+.bd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.72rem;color:rgba(0,106,108,.75)}
+.bd-legend span{display:inline-flex;align-items:center;gap:6px}
+.bd-legend i{width:14px;height:9px;border-radius:3px;display:inline-block}
+.bd-tog{display:inline-flex;gap:4px;padding:3px;border-radius:99px;background:rgba(0,106,108,.08)}
+.bd-tog button{border:0;background:none;font:inherit;font-size:.72rem;font-weight:800;padding:6px 12px;border-radius:99px;color:var(--ink);cursor:pointer}
+.bd-tog button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){.bd-layer{transition:none}.bd-layer.bd-in{animation:none}}
+/* review and send */
 .bd-tblw{overflow-x:auto;border:1.5px solid var(--bd-line);border-radius:14px;background:#fff;margin-top:12px}
-.bd-tbl{border-collapse:collapse;width:100%;font-size:.84rem}
-.bd-tbl th,.bd-tbl td{padding:10px 12px;border-bottom:1px solid var(--bd-line);text-align:left;vertical-align:top}
-.bd-tbl th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,106,108,.65);background:rgba(0,106,108,.04)}
+.bd-tbl{border-collapse:collapse;width:100%;font-size:.82rem}
+.bd-tbl th,.bd-tbl td{padding:9px 11px;border-bottom:1px solid var(--bd-line);text-align:left;vertical-align:top}
+.bd-tbl th{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,106,108,.65);background:rgba(0,106,108,.04)}
 .bd-tbl tr:last-child td{border-bottom:0}
 .bd-tbl a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(0,106,108,.35)}
-.bd-tbl .y{color:var(--ink);font-weight:800}.bd-tbl .n{color:rgba(0,106,108,.3)}
-.bd-sec{margin-top:28px}
-.bd-sec h3{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:1.35rem;margin:0 0 6px}
-.bd-sec .bd-p{margin-bottom:8px}
+.bd-tbl .y{font-weight:800}.bd-tbl .n{color:rgba(0,106,108,.3)}
+.bd-sec{margin-top:22px}
+.bd-sec h3{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:1.25rem;margin:0 0 4px}
 .bd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.bd-chips span,.bd-chips a{font-size:.76rem;padding:6px 10px;border-radius:99px;background:rgba(0,106,108,.08);color:var(--ink);text-decoration:none}
-.bd-chips a:hover{background:rgba(0,106,108,.16)}
-.bd-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.bd-form label{display:grid;gap:5px;font-size:.72rem;color:rgba(0,106,108,.7);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.bd-chips span,.bd-chips a{font-size:.74rem;padding:5px 10px;border-radius:99px;background:rgba(0,106,108,.08);color:var(--ink);text-decoration:none}
+.bd-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.bd-form label{display:grid;gap:5px;font-size:.68rem;color:rgba(0,106,108,.7);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .bd-form .full{grid-column:1/-1}
-.bd-chk{display:flex!important;flex-direction:row;align-items:center;gap:9px;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;font-size:.86rem!important;color:var(--ink)!important}
+.bd-chks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bd-chk{display:flex!important;flex-direction:row;align-items:center;gap:9px;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;font-size:.84rem!important;color:var(--ink)!important}
 .bd-chk input{width:18px;height:18px;accent-color:var(--ink)}
 .bd-out{margin-top:16px;padding:16px;border-radius:14px;background:var(--paper);border:1.5px solid var(--bd-line)}
-.bd-out textarea{width:100%;min-height:220px;font-family:var(--mono,ui-monospace,monospace);font-size:.76rem;line-height:1.5;margin-top:10px}
-.bd-fine{font-size:.76rem;color:rgba(0,106,108,.65);line-height:1.5;margin-top:10px}
-.bd-src{margin-top:18px;font-size:.74rem;color:rgba(0,106,108,.6);line-height:1.5}
-@media (max-width:1000px){.bd-top{grid-template-columns:minmax(0,1fr)}.bd-stack{position:relative;top:0;min-height:0}.bd-form{grid-template-columns:1fr}}
-@media (max-width:600px){.bd-panel{padding:16px;border-radius:18px}.bd-opts{grid-template-columns:1fr 1fr}.bd-opts.wide{grid-template-columns:1fr}.bd-stack{padding:14px 12px 10px}}
-@media print{header,.v-tail,.bd-steps,.bd-nav,.bd-tog,#play,.rail{display:none!important}.bd-top{grid-template-columns:1fr}.bd-stack{position:static;border:0}.view{position:static!important;height:auto!important;overflow:visible!important}}
-.bd-panel h2 em,.bd-panel h2 em{font-style:normal;color:var(--orange)}
-@media (min-width:901px) and (max-width:1120px){.navpill{gap:0}.navpill .nv>a{padding:8px 7px;font-size:.82rem!important;letter-spacing:.04em}.hdr-rep{white-space:nowrap}}
+.bd-out textarea{width:100%;min-height:220px;font-family:var(--mono,ui-monospace,monospace);font-size:.74rem;line-height:1.5;margin-top:10px}
+.bd-src{margin-top:22px;font-size:.74rem;color:rgba(0,106,108,.6);line-height:1.5}
+/* modals */
+.bd-modal{position:fixed;inset:0;z-index:60;background:rgba(0,40,41,.55);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.bd-modal-c{width:min(820px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 50px 100px -30px rgba(0,30,31,.6);animation:bdPop .35s cubic-bezier(.2,.8,.2,1)}
+.bd-modal-c.sm{width:min(520px,100%)}
+@keyframes bdPop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.bd-modal-h{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--bd-line)}
+.bd-modal-h h3{flex:1;text-align:center;margin:0;font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em}
+.bd-x{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--ink);width:36px;height:36px;border-radius:50%}
+.bd-x:hover{background:rgba(0,106,108,.08)}
+.bd-warn{width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900}
+.bd-modal-b{padding:10px 24px 20px}
+.bd-modal-b h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,106,108,.65);margin:18px 0 10px;font-weight:800}
+.bd-modal-b p{font-size:.92rem;line-height:1.6;margin:14px 0}
+.bd-modal-f{padding:14px 24px 22px;display:flex;justify-content:center;border-top:1px solid var(--bd-line)}
+.bd-radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bd-radio{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--bd-line);border-radius:14px;cursor:pointer;background:var(--paper)}
+.bd-radio:has(input:checked){border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.bd-radio input{accent-color:var(--ink);width:18px;height:18px;margin-top:2px;flex:none}
+.bd-radio span{display:grid;gap:2px}
+.bd-radio b{font-size:.92rem}
+.bd-radio small{font-size:.74rem;color:rgba(0,106,108,.65);line-height:1.35}
+.bd-cf{flex:1 1 200px;display:grid;gap:6px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:rgba(0,106,108,.65)}
+/* responsive */
+@media (max-width:1000px){.bd-top,.bd-top.wide{grid-template-columns:minmax(0,1fr)}.bd-ctl{min-height:0}.bd-stage{position:relative;top:0;min-height:0;order:-1;padding:14px 14px 12px}.bd-left{scroll-margin-top:90px}.bd-form,.bd-radios{grid-template-columns:1fr}}
+@media (max-width:600px){.bd-stage{border-radius:18px}.bd-badge{display:none}.bd-chks{grid-template-columns:1fr}.bd-rail{min-width:760px}}
+@media print{header,.v-tail,.bd-railw,.bd-nav,.bd-tog,.bd-hd button,#play,.rail{display:none!important}.bd-top{grid-template-columns:1fr}.bd-stage{position:static;border:0;box-shadow:none}.view{position:static!important;height:auto!important;overflow:visible!important}}
+/* header: eight tabs */
+@media (min-width:1001px) and (max-width:1120px){.navpill{gap:0}.navpill .nv>a{padding:8px 7px;font-size:.82rem!important;letter-spacing:.04em}.hdr-rep{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -6167,42 +6218,45 @@ document.addEventListener('load',function(e){mark(e.target)},true);
 new MutationObserver(function(){document.querySelectorAll('#view img.v-pimg,#view .v-tile img').forEach(function(im){if(im.complete)mark(im)})}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
 <script id="pg-build-js">
-/* ===== Build a System: roofing configurator prototype =====
-   Rules come from sparc-data.json (built from the Polyglass SPARC matrix tables).
-   The drawing is assembled from the PARTS library below, so every piece
-   (deck, boards, sheets, screws, plates, adhesive beads, mop coat) can be swapped
-   without touching the step logic. */
+/* ===== Build a System: roofing configurator prototype (v2) =====
+   Flow modelled on the GAF BuildYourRoof pattern (configuration dialog, progress rail,
+   material and attachment dropdowns, large assembly stage, design issues, review, send),
+   driven by the Polyglass SPARC tables in sparc-data.json.
+   The drawing is assembled from the PARTS library, so any piece (deck, board, sheet,
+   screw, plate, adhesive bead, mop coat) can be swapped without touching the step logic. */
 (function(){
 var DATA=null,DP=null,PRODS=null;
-var MOA_NAMES={'Self Adhered':'Self-adhered','Heat Weld':'Heat-welded (torch)','Heat Welded':'Heat-welded (torch)','Hot Mop':'Hot mopped (asphalt)','Cold Applied':'Cold-applied adhesive','Mechanically Attached':'Mechanically attached (screws and plates)','Foam Adhered':'Low-rise foam adhesive','Loose Laid':'Loose laid','None':'None'};
+var MOA_NAMES={'Self Adhered':'Self-adhered','Heat Weld':'Heat-welded (torch)','Heat Welded':'Heat-welded (torch)','Hot Mop':'Hot mopped (asphalt)','Cold Applied':'Cold-applied adhesive','Mechanically Attached':'Mechanically attached','Foam Adhered':'Low-rise foam adhesive','Loose Laid':'Loose laid','None':'None'};
 var MOA_SHORT={'Self Adhered':'self-adhered','Heat Weld':'heat-welded','Heat Welded':'heat-welded','Hot Mop':'hot mopped','Cold Applied':'cold-applied','Mechanically Attached':'mechanically attached','Foam Adhered':'foam adhered','Loose Laid':'loose laid','None':'none'};
-var STEPS=[['project','Project'],['deck','Deck'],['temp','Vapor retarder'],['ins','Insulation'],['cb','Cover board'],['base','Base sheet'],['ply','Interply'],['cap','Cap sheet'],['acc','Accessories'],['review','Review'],['send','Send']];
+var STEPS=[['deck','Deck'],['temp','Vapor Retarder'],['ins','Insulation'],['cb','Cover Board'],['base','Base Sheet'],['ply','Interply'],['cap','Cap Sheet'],['acc','Accessories'],['review','Review'],['send','Send']];
 var INS_THK=['1"','1.5"','2"','2.5"','3"','3.5"','4"'];
-var CB_OPTS=[['polyboard-e','Polyboard E','Asphalt cover board'],['georgia-pacific-densdeck-prime-roof-board','DensDeck Prime Roof Board','Gypsum cover board (Georgia-Pacific)'],['georgia-pacific-densdeck-stormx-roof-board','DensDeck StormX Roof Board','Gypsum cover board (Georgia-Pacific)'],['usg-securock-brand-gypsum-fiber-roof-board','Securock Gypsum-Fiber Roof Board','Gypsum-fiber cover board (USG)'],['usg-securock-brand-ultralight-glass-mat-roof-board','Securock UltraLight Glass-Mat Roof Board','Glass-mat cover board (USG)']];
-var FASTENERS={Steel:[['polyglass-standard-roof-grip-drill-point-fastener','Standard Roof Grip Drill Point Fastener','Insulation to 18 to 24 gauge steel'],['polyglass-heavy-duty-fastener','Heavy Duty Fastener (#14)','Insulation to steel, wood and concrete'],['polyglass-extra-heavy-duty-fastener','Extra Heavy Duty Fastener','Light-gauge steel (20 Ga. and lighter)']],Wood:[['polyglass-heavy-duty-fastener','Heavy Duty Fastener (#14)','Insulation and membrane to wood decks'],['polyglass-extra-heavy-duty-fastener','Extra Heavy Duty Fastener','OSB and plywood decks']],Concrete:[['polyglass-cd-10','CD-10 Fastener','Insulation to structural concrete'],['polyglass-heavy-duty-fastener','Heavy Duty Fastener (#14)','Insulation and membrane to concrete decks']]};
-var PLATE=['polyglass-3-ribbed-galvalume-plates','3" Ribbed Galvalume Plates','Insulation and membrane plates'];
-var FOAM=[['polyglass-polylock-lrf-eco','Polylock LRF ECO','Low-rise foam adhesive'],['polylock-lrf-m','Polylock LRF M','Low-rise foam adhesive'],['polyglass-lrf-cr','Polyglass LRF CR','Low-rise foam adhesive']];
+var CB_OPTS=[['polyboard-e','Polyboard E','Polyglass'],['georgia-pacific-densdeck-prime-roof-board','DensDeck Prime Roof Board','Georgia-Pacific'],['georgia-pacific-densdeck-stormx-roof-board','DensDeck StormX Roof Board','Georgia-Pacific'],['usg-securock-brand-gypsum-fiber-roof-board','Securock Gypsum-Fiber Roof Board','USG'],['usg-securock-brand-ultralight-glass-mat-roof-board','Securock UltraLight Glass-Mat Roof Board','USG']];
+var FASTENERS={Steel:[['polyglass-standard-roof-grip-drill-point-fastener','Standard Roof Grip Drill Point Fastener with 3" Ribbed Plate'],['polyglass-heavy-duty-fastener','Heavy Duty Fastener (#14) with 3" Ribbed Plate'],['polyglass-extra-heavy-duty-fastener','Extra Heavy Duty Fastener with 3" Ribbed Plate']],Wood:[['polyglass-heavy-duty-fastener','Heavy Duty Fastener (#14) with 3" Ribbed Plate'],['polyglass-extra-heavy-duty-fastener','Extra Heavy Duty Fastener with 3" Ribbed Plate']],Concrete:[['polyglass-cd-10','CD-10 Fastener with 3" Ribbed Plate'],['polyglass-heavy-duty-fastener','Heavy Duty Fastener (#14) with 3" Ribbed Plate']]};
+var PLATE=['polyglass-3-ribbed-galvalume-plates','3" Ribbed Galvalume Plates'];
+var FOAM=[['polyglass-polylock-lrf-eco','Polylock LRF ECO'],['polylock-lrf-m','Polylock LRF M'],['polyglass-lrf-cr','Polyglass LRF CR']];
+var JOBS=[['New construction','Install a roof on a new deck'],['Tear-off','Remove the old roof down to the deck first'],['Recover','Install the new roof over the old membrane'],['Partial tear-off','Remove the old membrane, keep the insulation']];
+var HEIGHTS=[['','Not set'],['0-60','0 to 60 ft'],['61-100','61 to 100 ft'],['100+','Over 100 ft']];
 var S=null;
-function fresh(){return {step:0,type:'Roofing System',term:'20',name:'',job:'New construction',deck:'',temp:'',tempProd:'',insMOA:'',insType:'',insThk:'2"',insLayers:'1',insFast:'',insFoam:'',cbMOA:'',cb:'',cbFast:'',cbFoam:'',baseMOA:'',base:'',plyOn:'',plyMOA:'',ply:'',capMOA:'',cap:'',primer:'',adhesive:'',cement:'',flashing:'',edge:'',granules:'',exploded:true,send:{name:'',email:'',company:'',notes:'',inc:{summary:true,pds:true,sds:true,drawings:true,spec:true,warranty:true}},sent:false}}
-try{S=JSON.parse(sessionStorage.getItem('pgBuild')||'null')}catch(e){S=null}
+function fresh(){return {step:0,configured:false,type:'Roofing System',term:'20',mod:'Any',name:'',job:'New construction',height:'',deck:'',temp:'',tempProd:'',insMOA:'',insType:'',insThk:'2"',insLayers:'1',insFast:'',insFoam:'',cbMOA:'',cb:'',cbFast:'',cbFoam:'',baseMOA:'',base:'',plyOn:'',plyMOA:'',ply:'',capMOA:'',cap:'',primer:'',adhesive:'',cement:'',flashing:'',edge:'',granules:'',exploded:true,send:{name:'',email:'',company:'',phone:'',address:'',notes:'',inc:{summary:true,pds:true,sds:true,drawings:true,spec:true,warranty:true}},sent:false}}
+try{S=JSON.parse(sessionStorage.getItem('pgBuild2')||'null')}catch(e){S=null}
 if(!S||!S.send)S=fresh();
-function save(){try{sessionStorage.setItem('pgBuild',JSON.stringify(S))}catch(e){}}
+function save(){try{sessionStorage.setItem('pgBuild2',JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function prod(name){var sl=DATA.slug[name];var p=sl&&PRODS&&PRODS[sl];return {name:name,slug:sl||'',img:p&&p.img||'',type:p&&p.t||'',href:sl?'#/product/'+sl:''}}
 function pslug(sl){var p=PRODS&&PRODS[sl];return {name:p&&p.n||sl,slug:sl,img:p&&p.img||'',type:p&&p.t||'',href:'#/product/'+sl}}
 function deckMat(){var d=DATA.decks.filter(function(x){return x.t===S.deck})[0];return d?d.m:''}
 function logicMat(){var m=deckMat();if(m==='Steel'||m==='Wood'||m==='Concrete')return m;return 'Concrete'}
-function logicRows(){var m=logicMat(),t=S.temp==='None'?'None':S.temp,i=S.insMOA||'None',c=S.cbMOA||'None';var cn=c==='Mechanically Attached'?'Mechanically':c;return DATA.logic.filter(function(r){return r[0]===m&&r[1]===t&&r[2]===i&&r[3]===cn})}
+function logicRows(){var m=logicMat(),t=S.temp||'None',i=S.insMOA||'None',c=S.cbMOA||'None';var cn=c==='Mechanically Attached'?'Mechanically':c;return DATA.logic.filter(function(r){return r[0]===m&&r[1]===t&&r[2]===i&&r[3]===cn})}
 function baseMOAs(){var rows=logicRows(),out=[];rows.forEach(function(r){if(out.indexOf(r[4])<0)out.push(r[4])});return out}
 function upperMOAs(){var rows=logicRows().filter(function(r){return r[4]===S.baseMOA}),out=[],open=false;rows.forEach(function(r){if(r[5]==='None')open=true;else if(out.indexOf(r[5])<0)out.push(r[5])});if(open||!rows.length)return ['Self Adhered','Heat Weld','Hot Mop','Cold Applied'];return out}
 function primerRequired(){return logicRows().some(function(r){return r[6]==='True'})}
 function wlist(seq){var w=DATA.warranty[S.type]&&DATA.warranty[S.type][S.term];return w&&w[seq]||[]}
 function prodMOAs(name){return DATA.moa[name]||[]}
-function filterByMOA(list,moa){return list.filter(function(n){var m=prodMOAs(n);if(!m.length)return false;return m.indexOf(moa)>=0})}
+function byMod(list){if(S.mod==='Any')return list;return list.filter(function(n){var d=DATA.details[n];return !d||!d.Modifier||d.Modifier===S.mod})}
+function filterByMOA(list,moa){return byMod(list.filter(function(n){var m=prodMOAs(n);if(!m.length)return false;return m.indexOf(moa)>=0}))}
 function stepIndex(k){for(var i=0;i<STEPS.length;i++)if(STEPS[i][0]===k)return i;return 0}
 function stepOk(k){
  switch(k){
-  case 'project':return !!(S.type&&S.term);
   case 'deck':return !!S.deck;
   case 'temp':return S.temp==='None'||(!!S.temp&&!!S.tempProd);
   case 'ins':return S.insMOA==='None'||(!!S.insMOA&&!!S.insType&&(S.insMOA!=='Mechanically Attached'||!!S.insFast)&&(S.insMOA!=='Foam Adhered'||!!S.insFoam));
@@ -6211,242 +6265,302 @@ function stepOk(k){
   case 'ply':return S.plyOn==='no'||(S.plyOn==='yes'&&!!S.plyMOA&&!!S.ply);
   case 'cap':return !!S.capMOA&&!!S.cap;
   case 'acc':return !!S.flashing&&(!primerRequired()||!!S.primer);
-  case 'review':return true;
   default:return true}}
 function firstBlocked(){for(var i=0;i<STEPS.length-1;i++)if(!stepOk(STEPS[i][0]))return i;return STEPS.length-1}
 function canGo(i){return i<=firstBlocked()}
+/* design issues: rule conflicts the SPARC tables raise for the current choices */
+function issues(){var out=[];
+ if(S.deck&&S.cbMOA!==''&&S.insMOA!==''&&S.temp!==''&&!baseMOAs().length)out.push({step:'ins',text:'The SPARC assembly logic has no approved membrane attachment over '+(S.insMOA==='None'?'a bare ':'')+(S.insMOA==='None'?logicMat().toLowerCase()+' deck':MOA_SHORT[S.insMOA]+' insulation')+(S.cbMOA&&S.cbMOA!=='None'?' with a '+MOA_SHORT[S.cbMOA]+' cover board':'')+'. Change the insulation or cover board attachment.'});
+ if(S.insMOA==='Loose Laid'&&S.cbMOA&&S.cbMOA!=='Mechanically Attached')out.push({step:'cb',text:'Loose-laid insulation must be held down by a mechanically attached cover board.'});
+ if(S.baseMOA&&S.base&&!filterByMOA(wlist('Base Sheet'),S.baseMOA).length)out.push({step:'base',text:'No base sheet in the '+S.term+'-year '+S.type+' warranty is listed for '+MOA_SHORT[S.baseMOA]+' attachment.'});
+ return out}
 
-/* ---------- drawing: isometric parts library ---------- */
-var CA=Math.cos(Math.PI/6),SA=.5;
-function iso(x,y,z){return [(x-y)*CA,(x+y)*SA-z]}
+/* ---------- drawing: perspective stage and parts library ---------- */
+var V={cx:0,yFar:0,wf:300,wn:430,dh:120,k:1};
+function P(u,v,z){var w=V.wf+(V.wn-V.wf)*v;return [V.cx+(u-.5)*w,V.yFar+v*V.dh-z*V.k]}
 function pt(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}
 function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;r=Math.max(0,Math.min(255,Math.round(r*f)));g=Math.max(0,Math.min(255,Math.round(g*f)));b=Math.max(0,Math.min(255,Math.round(b*f)));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
-function poly(points,fill,cls,extra){return '<polygon class="'+(cls||'face')+'" points="'+points.map(pt).join(' ')+'" fill="'+fill+'" '+(extra||'')+'/>'}
+function quad(pts,fill,extra){return '<polygon points="'+pts.map(pt).join(' ')+'" fill="'+fill+'" '+(extra||'')+'/>'}
+function rnd(seed){var s=seed||1;return function(){s=(s*9301+49297)%233280;return s/233280}}
 var PARTS={
- /* a rectangular slab: top, left and right faces */
- slab:function(x,y,z,w,d,t,c,o){o=o||{};var top=[iso(x,y,z+t),iso(x+w,y,z+t),iso(x+w,y+d,z+t),iso(x,y+d,z+t)],lf=[iso(x,y+d,z),iso(x+w,y+d,z),iso(x+w,y+d,z+t),iso(x,y+d,z+t)],rf=[iso(x+w,y,z),iso(x+w,y+d,z),iso(x+w,y+d,z+t),iso(x+w,y,z+t)];
-  return poly(lf,shade(c,.78),'face')+poly(rf,shade(c,.62),'face')+poly(top,o.topFill||c,'face')+(o.pattern?poly(top,'url(#'+o.pattern+')','face'):'')+'<polyline class="edge" fill="none" stroke="'+shade(c,.5)+'" stroke-width=".8" points="'+[iso(x,y+d,z+t),iso(x+w,y+d,z+t),iso(x+w,y,z+t)].map(pt).join(' ')+'"/>'},
- /* a line drawn on the top plane, from (x1,y1) to (x2,y2) */
- line:function(x1,y1,x2,y2,z,c,w,dash){return '<line x1="'+iso(x1,y1,z)[0].toFixed(1)+'" y1="'+iso(x1,y1,z)[1].toFixed(1)+'" x2="'+iso(x2,y2,z)[0].toFixed(1)+'" y2="'+iso(x2,y2,z)[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||.8)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round"/>'},
- /* steel deck: slab with flutes on the top and a ribbed front */
- deckSteel:function(x,y,z,w,d,t){var s=PARTS.slab(x,y,z,w,d,t,'#9aa4ab');for(var i=8;i<w;i+=16)s+=PARTS.line(x+i,y,x+i,y+d,z+t,'#6f7a82',1.2)+PARTS.line(x+i+6,y,x+i+6,y+d,z+t,'#c3cacf',1);return s},
- deckConcrete:function(x,y,z,w,d,t){return PARTS.slab(x,y,z,w,d,t,'#b9b5ac',{pattern:'bdSpeck'})},
- deckLWIC:function(x,y,z,w,d,t){return PARTS.slab(x,y,z,w,d,t,'#cfc9bc',{pattern:'bdSpeck'})},
- deckWood:function(x,y,z,w,d,t){var s=PARTS.slab(x,y,z,w,d,t,'#c89b63');for(var i=14;i<d;i+=14)s+=PARTS.line(x,y+i,x+w,y+i,z+t,'#9a6f3e',.9);for(var j=24;j<w;j+=48)s+=PARTS.line(x+j,y,x+j,y+d,z+t,'#9a6f3e',.6,'3 5');return s},
- deckGypsum:function(x,y,z,w,d,t){return PARTS.slab(x,y,z,w,d,t,'#d9d4c8')},
- deckCWF:function(x,y,z,w,d,t){return PARTS.slab(x,y,z,w,d,t,'#b8a98a',{pattern:'bdSpeck'})},
- /* rigid boards laid in two rows with staggered joints */
- boards:function(x,y,z,w,d,t,c,pattern){var s='',bw=w/2,bd=d/2,rows=[[0,bw],[bw,bw]],rows2=[[0,bw/2],[bw/2,bw],[bw*1.5,bw/2]];
-  rows.forEach(function(b){s+=PARTS.slab(x+b[0],y,z,b[1]-1.2,bd-1.2,t,c,{pattern:pattern})});
-  rows2.forEach(function(b){s+=PARTS.slab(x+b[0],y+bd,z,b[1]-1.2,bd,t,c,{pattern:pattern})});return s},
- /* a circle on a plane: 'xy' (flat) or 'yz' (end of a roll), as a closed path */
- circ:function(cx,cy,cz,r,plane){var pts=[];for(var k=0;k<24;k++){var a=k/24*Math.PI*2,p=plane==='yz'?iso(cx,cy+r*Math.cos(a),cz+r*Math.sin(a)):iso(cx+r*Math.cos(a),cy+r*Math.sin(a),cz);pts.push(p)}return pts},
- /* a rolled sheet in three courses with lap seams, plus a part roll at the back */
- sheet:function(x,y,z,w,d,t,c,o){o=o||{};var s='',n=3,cw=d/n;for(var i=0;i<n;i++){s+=PARTS.slab(x,y+i*cw-(i?3:0),z+i*.5,w,cw+(i?3:0),t,c,{pattern:o.pattern})}
-  if(o.laps==='weld')for(var i2=1;i2<n;i2++){var ly=y+i2*cw-3;for(var q=10;q<w;q+=22)s+='<path class="face" d="'+flame(x+q,ly,z+t+i2*.5)+'" fill="#F7941D" opacity=".9"/>'}
-  if(o.laps==='film'){s+=PARTS.peel(x+w-28,y+d-14,z+t,c)}
-  if(o.roll!==false){s+=PARTS.roll(x+w*.08,y+4,z+t,w*.5,9,o.rollColor||c)}
+ /* a slab: top face (trapezoid) and front face. z = bottom height, t = thickness */
+ slab:function(z,t,c,o){o=o||{};var u0=o.u0||0,u1=o.u1==null?1:o.u1,v0=o.v0||0,v1=o.v1==null?1:o.v1;
+  var top=[P(u0,v0,z+t),P(u1,v0,z+t),P(u1,v1,z+t),P(u0,v1,z+t)],front=[P(u0,v1,z),P(u1,v1,z),P(u1,v1,z+t),P(u0,v1,z+t)];
+  var s='';if(t>0)s+=quad(front,o.frontFill||shade(c,.66),'stroke="'+shade(c,.5)+'" stroke-width=".5"');
+  s+=quad(top,o.topFill||c,'stroke="'+shade(c,.62)+'" stroke-width=".6" stroke-linejoin="round"');return s},
+ /* a line on the top plane */
+ line:function(u0,v0,u1,v1,z,c,w,extra){var a=P(u0,v0,z),b=P(u1,v1,z);return '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||.8)+'" '+(extra||'')+'/>'},
+ /* dots scattered on the top plane (granules, speckle) */
+ dots:function(z,n,seed,c,r){var g=rnd(seed),s='';for(var i=0;i<n;i++){var u=g(),v=g(),p=P(u,v,z),sc=.6+v*.6;s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(r*sc).toFixed(2)+'" fill="'+c+'"/>'}return s},
+ /* steel deck: fluted profile, ribs converge with the perspective */
+ deckSteel:function(z,t){var c='#a9b1b7',s='',n=14,s2='';s+=PARTS.slab(z,t,c,{topFill:'url(#bdSteelTop)',frontFill:'url(#bdSteelFront)'});
+  for(var i=0;i<=n;i++){var u=i/n;s+=PARTS.line(u,0,u,1,z+t,'rgba(40,50,56,.55)',1.1);s+=PARTS.line(u+.025,0,u+.025,1,z+t,'rgba(255,255,255,.55)',.9)}
+  /* flute notches on the front edge */
+  for(var j=0;j<n;j++){var a=P(j/n+.012,1,z),b=P(j/n+.045,1,z),c2=P(j/n+.045,1,z+t*.55),d=P(j/n+.012,1,z+t*.55);s2+=quad([a,b,c2,d],'#5f6a71')}
+  return s+s2},
+ deckConcrete:function(z,t){return PARTS.slab(z,t,'#c2bdb2',{topFill:'url(#bdConc)'})+PARTS.dots(z+t,260,7,'rgba(60,55,45,.18)',.9)+PARTS.dots(z+t,120,11,'rgba(255,255,255,.5)',.8)},
+ deckLWIC:function(z,t){return PARTS.slab(z,t,'#d6d0c2',{topFill:'url(#bdConc)'})+PARTS.dots(z+t,200,5,'rgba(80,70,50,.14)',1)},
+ deckGypsum:function(z,t){return PARTS.slab(z,t,'#e3ded2')+PARTS.dots(z+t,120,3,'rgba(90,80,60,.1)',.8)},
+ deckCWF:function(z,t){return PARTS.slab(z,t,'#c3b394',{topFill:'url(#bdConc)'})+PARTS.dots(z+t,320,9,'rgba(70,50,20,.18)',1)},
+ deckWood:function(z,t){var c='#cfa468',s=PARTS.slab(z,t,c,{topFill:'url(#bdWood)'}),n=9;for(var i=1;i<n;i++){var v=i/n;s+=PARTS.line(0,v,1,v,z+t,'rgba(90,55,20,.55)',.9)}
+  var g=rnd(4);for(var k=0;k<n;k++){var u=.15+g()*.7;s+=PARTS.line(u,k/n,u,(k+1)/n,z+t,'rgba(90,55,20,.45)',.7)}return s},
+ /* rigid boards in two rows with staggered joints and a faint printed name */
+ boards:function(z,t,c,o){o=o||{};var s='',joints=[[0,.5],[.5,1]],row2=[[0,.25],[.25,.75],[.75,1]],g=.006;
+  joints.forEach(function(b){s+=PARTS.slab(z,t,c,{u0:b[0]+g,u1:b[1]-g,v0:0,v1:.5-g,topFill:o.topFill})});
+  row2.forEach(function(b){s+=PARTS.slab(z,t,c,{u0:b[0]+g,u1:b[1]-g,v0:.5,v1:1,topFill:o.topFill})});
+  if(o.print)s+=PARTS.print(z+t,o.print,o.printColor||'rgba(0,0,0,.28)');return s},
+ /* product name printed on the top face, like a factory print */
+ print:function(z,txt,c){var s='';[[.25,.27],[.75,.27],[.25,.76],[.75,.76]].forEach(function(q,i){var p=P(q[0],q[1],z),sc=.55+q[1]*.5;s+='<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" font-size="'+(7*sc).toFixed(1)+'" font-weight="700" letter-spacing=".12em" fill="'+c+'" transform="skewX(-6)" style="font-family:var(--disp);text-transform:uppercase">'+esc(txt)+'</text>'});return s},
+ /* a rolled sheet: courses run front to back with lap seams; optional roll at the back */
+ sheet:function(z,t,c,o){o=o||{};var s=PARTS.slab(z,t,c,{topFill:o.topFill}),n=4;
+  for(var i=1;i<n;i++){var u=i/n;s+=PARTS.line(u,0,u,1,z+t,'rgba(0,0,0,.28)',1.2);s+=PARTS.line(u-.012,0,u-.012,1,z+t,'rgba(255,255,255,.22)',.7)}
+  if(o.laylines){for(var j=0;j<n;j++){s+=PARTS.line(j/n+.08,0,j/n+.08,1,z+t,'rgba(255,255,255,.35)',.6,'stroke-dasharray="4 3"');s+=PARTS.line(j/n+.17,0,j/n+.17,1,z+t,'rgba(255,255,255,.35)',.6,'stroke-dasharray="4 3"')}}
+  if(o.granules)s+=PARTS.dots(z+t,o.white?520:420,21,o.white?'rgba(0,0,0,.08)':'rgba(0,0,0,.32)',.75)+PARTS.dots(z+t,260,33,'rgba(255,255,255,.5)',.6);
+  if(o.weld)for(var k=1;k<n;k++){for(var q=.08;q<1;q+=.14){var a=P(k/n,q,z+t),b=P(k/n+.02,q+.03,z+t);s+='<path d="M'+pt(a)+' l-2.6,0 l1.3,-4.2 z" fill="#F7941D" opacity=".95"/>'}}
+  if(o.film){var f=[P(.78,.9,z+t),P(1,.9,z+t),P(1.02,.78,z+t+6),P(.8,.78,z+t+6)];s+=quad(f,'#eef4f4','stroke="rgba(0,80,82,.35)" stroke-width=".6" opacity=".95"')}
+  if(o.roll!==false)s+=PARTS.roll(z+t,o.rollColor||c,o.rollFill);
   return s},
- /* a lifted corner of release film */
- peel:function(x,y,z,c){var p=[iso(x,y,z),iso(x+22,y,z),iso(x+22,y+12,z+7),iso(x,y+12,z+7)];return poly(p,'#e8f1f1','face','opacity=".95" stroke="'+shade(c,.6)+'" stroke-width=".6"')},
- /* a roll lying along x */
- roll:function(x,y,z,len,r,c){var e1=PARTS.circ(x+len,y+r,z+r,r,'yz'),e0=PARTS.circ(x,y+r,z+r,r,'yz'),n=[-SA,CA],mx=0,mn=0;
-  e1.forEach(function(p,k){var d=p[0]*n[0]+p[1]*n[1];if(k===0||d>e1[mx][0]*n[0]+e1[mx][1]*n[1])mx=k;if(k===0||d<e1[mn][0]*n[0]+e1[mn][1]*n[1])mn=k});
-  var s=poly([e0[mx],e1[mx],e1[mn],e0[mn]],shade(c,.88),'face','stroke="'+shade(c,.55)+'" stroke-width=".6"');
-  s+='<path class="face" d="M'+e1.map(pt).join(' L')+' Z" fill="'+shade(c,1.02)+'" stroke="'+shade(c,.5)+'" stroke-width=".7"/>';
-  s+='<path class="face" d="M'+PARTS.circ(x+len,y+r,z+r,r*.38,'yz').map(pt).join(' L')+' Z" fill="'+shade(c,.45)+'"/>';return s},
- /* a screw with a plate on the top plane at (x,y), reaching down by len */
- fastener:function(x,y,z,len){var p=iso(x,y,z),b=iso(x,y,z-len),s='';
-  s+='<path class="face" d="M'+PARTS.circ(x,y,z,7.5,'xy').map(pt).join(' L')+' Z" fill="#d7dcdf" stroke="#7d868c" stroke-width=".8"/>';
-  s+='<path class="face" d="M'+PARTS.circ(x,y,z,4.8,'xy').map(pt).join(' L')+' Z" fill="none" stroke="#9aa4ab" stroke-width=".6"/>';
-  if(len>0){s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="#5f686e" stroke-width="2.4" stroke-linecap="round"/>';
-   s+='<line x1="'+p[0].toFixed(1)+'" y1="'+(p[1]+2).toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+(b[1]-1).toFixed(1)+'" stroke="#c8ced2" stroke-width="2.4" stroke-dasharray="1.1 2.1"/>';
-   var tip=[[b[0]-1.6,b[1]-1],[b[0]+1.6,b[1]-1],[b[0],b[1]+3]];s+='<polygon points="'+tip.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="#5f686e"/>'}
-  s+='<path class="face" d="M'+PARTS.circ(x,y,z+.4,2.4,'xy').map(pt).join(' L')+' Z" fill="#4d565c"/>';return s},
- /* serpentine foam beads under a layer */
- beads:function(x,y,z,w,d,c){var s='';for(var i=10;i<d;i+=14){var pts=[];for(var q=0;q<=w;q+=6)pts.push(pt(iso(x+q,y+i+Math.sin(q/5)*2.2,z)));s+='<polyline fill="none" stroke="'+c+'" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'}return s},
+ /* a part-unrolled roll lying across the far edge */
+ roll:function(z,c,fill){var r=9,u0=.08,u1=.5,v=.08,s='';var a=P(u0,v,z+2*r),b=P(u1,v,z+2*r),c2=P(u1,v+.1,z),d=P(u0,v+.1,z);
+  s+=quad([a,b,c2,d],'url(#bdRollBody)');var e=P(u1,v+.05,z+r);
+  s+='<ellipse cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" rx="4.5" ry="'+r.toFixed(1)+'" fill="'+shade(c,.9)+'" stroke="'+shade(c,.5)+'" stroke-width=".6"/>';
+  s+='<ellipse cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" rx="1.8" ry="3.6" fill="'+shade(c,.45)+'"/>';return s},
+ /* screw with a plate at (u,v) on height z; len = visible shaft below the plate */
+ fastener:function(u,v,z,len){var p=P(u,v,z),sc=.7+v*.5,rx=6.2*sc,ry=3.1*sc,s='';
+  s+='<ellipse cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="url(#bdPlate)" stroke="#6b757c" stroke-width=".7"/>';
+  s+='<ellipse cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" rx="'+(rx*.62).toFixed(1)+'" ry="'+(ry*.62).toFixed(1)+'" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".6"/>';
+  if(len>0){var b=[p[0],p[1]+len*V.k];s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="#4f585e" stroke-width="'+(2.2*sc).toFixed(1)+'" stroke-linecap="round"/>';
+   s+='<line x1="'+p[0].toFixed(1)+'" y1="'+(p[1]+2).toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+(b[1]-1).toFixed(1)+'" stroke="#c9cfd3" stroke-width="'+(2.2*sc).toFixed(1)+'" stroke-dasharray="1 2"/>';
+   s+='<polygon points="'+(b[0]-1.5*sc).toFixed(1)+','+(b[1]-1).toFixed(1)+' '+(b[0]+1.5*sc).toFixed(1)+','+(b[1]-1).toFixed(1)+' '+b[0].toFixed(1)+','+(b[1]+3*sc).toFixed(1)+'" fill="#4f585e"/>'}
+  s+='<ellipse cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" rx="'+(2.1*sc).toFixed(1)+'" ry="'+(1.1*sc).toFixed(1)+'" fill="#3f484e"/>';
+  s+='<line x1="'+(p[0]-1.4*sc).toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+(p[0]+1.4*sc).toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#c9cfd3" stroke-width=".5"/>';return s},
+ /* serpentine foam beads on the plane under a layer */
+ beads:function(z,c){var s='';for(var v=.08;v<1;v+=.115){var pts=[];for(var u=.02;u<=.98;u+=.02){var p=P(u,v+Math.sin(u*40)*.012,z);pts.push(pt(p))}s+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(2.2+v*1.6).toFixed(1)+'" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'}return s},
  /* a continuous coat under a layer (hot mop or cold adhesive) */
- coat:function(x,y,z,w,d,c,notched){var s=PARTS.slab(x,y,z,w,d,1.4,c);if(notched)for(var i=6;i<d;i+=8)s+=PARTS.line(x,y+i,x+w,y+i,z+1.6,shade(c,1.6),.6);return s}
+ coat:function(z,c,notched){var s=PARTS.slab(z,1.2,c);if(notched)for(var v=.06;v<1;v+=.07)s+=PARTS.line(0,v,1,v,z+1.3,'rgba(255,255,255,.22)',.6);return s}
 };
-function flame(x,y,z){var a=iso(x,y,z),b=iso(x+5,y,z),c=iso(x+2.5,y,z+6);return 'M'+pt(a)+' L'+pt(b)+' L'+pt(c)+' Z'}
-
-/* layer models: what sits in the stack, bottom to top */
 function layers(){
  var L=[],m=deckMat();
- if(S.deck)L.push({k:'deck',role:'Deck',name:S.deck,sub:m+' deck',t:14,draw:m==='Steel'?PARTS.deckSteel:m==='Wood'?PARTS.deckWood:m==='LWIC'?PARTS.deckLWIC:m==='Gypsum'?PARTS.deckGypsum:m==='Cementitious Wood Fiber'?PARTS.deckCWF:PARTS.deckConcrete,color:'#9aa4ab'});
- if(S.temp&&S.temp!=='None')L.push({k:'temp',role:'Vapor retarder',name:S.tempProd||'Vapor retarder',sub:'Vapor retarder, '+(MOA_SHORT[S.temp]||S.temp),t:2.4,moa:S.temp,color:'#1f2a2b',sheet:true,noRoll:true});
- if(S.insMOA&&S.insMOA!=='None'){var th=parseFloat(S.insThk)||2,n=+S.insLayers||1;for(var i=0;i<n;i++)L.push({k:'ins',role:'Insulation',name:(S.insType==='Polytherm'?'Polytherm':S.insType)+(n>1?' (layer '+(i+1)+')':''),sub:th+'" '+(S.insType==='Polytherm'?'polyiso':'insulation')+', '+(MOA_SHORT[S.insMOA]||S.insMOA),t:Math.min(30,8+th*5),moa:i===0?S.insMOA:(S.insMOA==='Loose Laid'?'Loose Laid':S.insMOA),color:S.insType==='Polytherm'?'#e9d9a9':'#d8d2bf',board:true,pattern:S.insType==='Polytherm'?'bdFoil':null,fast:S.insFast})}
- if(S.cbMOA&&S.cbMOA!=='None'&&S.cb){var c=CB_OPTS.filter(function(o){return o[0]===S.cb})[0];L.push({k:'cb',role:'Cover board',name:c?c[1]:S.cb,sub:'Cover board, '+(MOA_SHORT[S.cbMOA]||S.cbMOA),t:5,moa:S.cbMOA,color:S.cb==='polyboard-e'?'#5a5148':'#c9c4b6',board:true,fast:S.cbFast})}
- if(S.base)L.push({k:'base',role:'Base sheet',name:S.base,sub:'Base sheet, '+(MOA_SHORT[S.baseMOA]||S.baseMOA),t:3,moa:S.baseMOA,color:/SA/.test(S.base)?'#2f3a3b':'#3d4648',sheet:true,pattern:'bdLay'});
- if(S.plyOn==='yes'&&S.ply)L.push({k:'ply',role:'Interply',name:S.ply,sub:'Interply, '+(MOA_SHORT[S.plyMOA]||S.plyMOA),t:3,moa:S.plyMOA,color:'#4a5557',sheet:true,pattern:'bdLay'});
- if(S.cap){var white=/Bright White|FR|Polyfresko/.test(S.cap);L.push({k:'cap',role:'Cap sheet',name:S.cap,sub:'Cap sheet, '+(MOA_SHORT[S.capMOA]||S.capMOA),t:4,moa:S.capMOA,color:white?'#e9e7df':'#8d8a83',sheet:true,pattern:'bdGran',cap:true})}
+ if(S.deck)L.push({k:'deck',role:'Deck',name:S.deck,sub:m+' deck',t:12,draw:m==='Steel'?PARTS.deckSteel:m==='Wood'?PARTS.deckWood:m==='LWIC'?PARTS.deckLWIC:m==='Gypsum'?PARTS.deckGypsum:m==='Cementitious Wood Fiber'?PARTS.deckCWF:PARTS.deckConcrete,color:'#9aa4ab',id:'deck:'+S.deck});
+ if(S.temp&&S.temp!=='None')L.push({k:'temp',role:'Vapor retarder',name:S.tempProd||'Vapor retarder',sub:MOA_SHORT[S.temp],t:2.2,moa:S.temp,color:'#263132',sheet:true,noRoll:true,id:'temp:'+S.tempProd+S.temp});
+ if(S.insMOA&&S.insMOA!=='None'){var th=parseFloat(S.insThk)||2,n=+S.insLayers||1;for(var i=0;i<n;i++)L.push({k:'ins',role:'Insulation',name:(S.insType==='Polytherm'?'Polytherm':S.insType)+(n>1?' (layer '+(i+1)+')':''),sub:th+'" '+(S.insType==='Polytherm'?'polyiso, ':'')+MOA_SHORT[S.insMOA],t:Math.min(26,7+th*4.5),moa:S.insMOA,color:S.insType==='Polytherm'?'#e6d3a3':'#d9d3c1',board:true,print:S.insType==='Polytherm'?'Polytherm':'',topFill:S.insType==='Polytherm'?'url(#bdFoil)':null,fast:S.insFast,id:'ins'+i+':'+S.insType+S.insThk+S.insMOA})}
+ if(S.cbMOA&&S.cbMOA!=='None'&&S.cb){var c=CB_OPTS.filter(function(o){return o[0]===S.cb})[0];L.push({k:'cb',role:'Cover board',name:c?c[1]:S.cb,sub:MOA_SHORT[S.cbMOA],t:4,moa:S.cbMOA,color:S.cb==='polyboard-e'?'#55504a':/securock/.test(S.cb)?'#d8d2c4':'#c9c3b4',board:true,print:c?c[1].split(' ')[0]:'',printColor:S.cb==='polyboard-e'?'rgba(255,255,255,.3)':'rgba(0,70,72,.35)',fast:S.cbFast,id:'cb:'+S.cb+S.cbMOA})}
+ if(S.base)L.push({k:'base',role:'Base sheet',name:S.base,sub:MOA_SHORT[S.baseMOA],t:2.4,moa:S.baseMOA,color:/SA/.test(S.base)?'#2f3b3c':'#404a4c',sheet:true,laylines:true,id:'base:'+S.base+S.baseMOA});
+ if(S.plyOn==='yes'&&S.ply)L.push({k:'ply',role:'Interply',name:S.ply,sub:MOA_SHORT[S.plyMOA],t:2.4,moa:S.plyMOA,color:'#4a5557',sheet:true,laylines:true,id:'ply:'+S.ply+S.plyMOA});
+ if(S.cap){var white=/Bright White|FR/.test(S.cap);L.push({k:'cap',role:'Cap sheet',name:S.cap,sub:MOA_SHORT[S.capMOA],t:3,moa:S.capMOA,color:white?'#ecebe5':'#8f8d86',white:white,sheet:true,granules:true,id:'cap:'+S.cap+S.capMOA})}
  return L}
+var drawnIds={};
+function fastGrid(){var h=S.height;if(h==='61-100'||h==='100+')return [[.14,.14],[.5,.14],[.86,.14],[.3,.4],[.7,.4],[.14,.66],[.5,.66],[.86,.66],[.3,.9],[.7,.9]];return [[.2,.2],[.5,.2],[.8,.2],[.35,.55],[.65,.55],[.2,.88],[.5,.88],[.8,.88]]}
 function drawStack(){
- var L=layers();if(!L.length)return '<div class="bd-empty">Pick a deck to start the drawing.</div>';
- var W=210,D=150,x0=0,y0=0,gap=S.exploded?20:0,z=0,gs=[],anchors=[],zTop=0;
- var defs='<defs><pattern id="bdGran" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="rgba(0,0,0,.28)"/><circle cx="3" cy="3" r=".5" fill="rgba(255,255,255,.35)"/></pattern><pattern id="bdSpeck" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r=".6" fill="rgba(0,0,0,.14)"/><circle cx="4.5" cy="4.5" r=".5" fill="rgba(255,255,255,.35)"/></pattern><pattern id="bdFoil" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="rgba(255,255,255,.08)"/><line x1="0" y1="10" x2="10" y2="0" stroke="rgba(0,0,0,.05)"/></pattern><pattern id="bdLay" width="12" height="12" patternUnits="userSpaceOnUse"><line x1="0" y1="6" x2="12" y2="6" stroke="rgba(255,255,255,.22)" stroke-width=".6"/></pattern></defs>';
+ var L=layers();if(!L.length)return '<div class="bd-empty"><b>Pick a deck</b><span>Your assembly will build up here, layer by layer.</span></div>';
+ var phone=innerWidth<700;V={cx:phone?300:380,yFar:0,wf:phone?250:300,wn:phone?370:440,dh:phone?110:126,k:1};
+ var gap=S.exploded?(phone?12:16):0,z=0,gs=[],labels=[],newIds={};
+ var defs='<defs>'+
+  '<linearGradient id="bdSteelTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c1c6"/><stop offset=".5" stop-color="#d4dadd"/><stop offset="1" stop-color="#aab2b8"/></linearGradient>'+
+  '<linearGradient id="bdSteelFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f989e"/><stop offset="1" stop-color="#5f6a71"/></linearGradient>'+
+  '<linearGradient id="bdConc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfcabf"/><stop offset="1" stop-color="#b6b1a6"/></linearGradient>'+
+  '<linearGradient id="bdWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6ac70"/><stop offset=".5" stop-color="#c99a5c"/><stop offset="1" stop-color="#d9b074"/></linearGradient>'+
+  '<linearGradient id="bdFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e3b9"/><stop offset=".45" stop-color="#e2cd98"/><stop offset=".55" stop-color="#f3e6bf"/><stop offset="1" stop-color="#dcc48e"/></linearGradient>'+
+  '<linearGradient id="bdRollBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".5" stop-color="rgba(0,0,0,.05)"/><stop offset="1" stop-color="rgba(0,0,0,.4)"/></linearGradient>'+
+  '<radialGradient id="bdPlate" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#aeb6bc"/></radialGradient>'+
+  '<filter id="bdBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
  L.forEach(function(l,i){
   var zb=z,body='';
-  /* attachment under the layer, shown when exploded */
-  if(l.moa==='Foam Adhered')body+=PARTS.beads(x0+6,y0+2,zb-.5,W-12,D-4,'#f2c35b');
-  if(l.moa==='Hot Mop')body+=PARTS.coat(x0,y0,zb-1.6,W,D,'#141414');
-  if(l.moa==='Cold Applied')body+=PARTS.coat(x0,y0,zb-1.6,W,D,'#2b2b2b',true);
-  if(l.k==='deck')body+=l.draw(x0,y0,zb,W,D,l.t);
-  else if(l.board)body+=PARTS.boards(x0,y0,zb,W,D,l.t,l.color,l.pattern);
-  else if(l.sheet)body+=PARTS.sheet(x0,y0,zb,W,D,l.t,l.color,{pattern:l.pattern,laps:l.moa==='Heat Weld'?'weld':l.moa==='Self Adhered'?'film':'',roll:!l.noRoll,rollColor:l.cap?l.color:l.color});
-  if(l.moa==='Mechanically Attached'){[[36,30],[36,96],[104,62],[172,30],[172,96],[104,128]].forEach(function(p){body+=PARTS.fastener(x0+p[0],y0+p[1],zb+l.t+.6,S.exploded?l.t+9:0)})}
-  var off=-(i*gap);
-  gs.push('<g class="bd-layer" data-k="'+l.k+'" data-i="'+i+'" style="transform:translateY('+off+'px)">'+body+'</g>');
-  l.zt=zb+l.t;var a=iso(x0+W,y0+D/2,zb+l.t/2);anchors.push({x:a[0],y:a[1]+off,l:l,i:i});
-  z+=l.t+1.2;zTop=z});
- /* labels on the right, spaced out */
- var minX=iso(0,D,0)[0],maxX=iso(W,0,0)[0],lx=maxX+22,rows=anchors.slice().sort(function(a,b){return a.y-b.y}),ly=[],ph=innerWidth<700,sp=ph?36:27,fs=ph?' style="font-size:15px"':'',fs2=ph?' style="font-size:12.5px"':'';
+  if(l.moa==='Foam Adhered')body+=PARTS.beads(zb-.4,'#f0c25a');
+  if(l.moa==='Hot Mop')body+=PARTS.coat(zb-1.4,'#141414');
+  if(l.moa==='Cold Applied')body+=PARTS.coat(zb-1.4,'#2b2b2b',true);
+  if(l.k==='deck')body+=l.draw(zb,l.t);
+  else if(l.board)body+=PARTS.boards(zb,l.t,l.color,{print:l.print,printColor:l.printColor,topFill:l.topFill});
+  else if(l.sheet)body+=PARTS.sheet(zb,l.t,l.color,{laylines:l.laylines,granules:l.granules,white:l.white,weld:l.moa==='Heat Weld',film:l.moa==='Self Adhered',roll:!l.noRoll,topFill:l.granules?null:null});
+  if(l.moa==='Mechanically Attached')fastGrid().forEach(function(p){body+=PARTS.fastener(p[0],p[1],zb+l.t+.4,S.exploded?l.t+7:0)});
+  var off=-(i*gap),isNew=!drawnIds[l.id];newIds[l.id]=1;
+  gs.push('<g class="bd-layer'+(isNew?' bd-in':'')+'" data-k="'+l.k+'" data-i="'+i+'" style="transform:translateY('+off+'px);animation-delay:'+(isNew?Math.min(i,4)*60:0)+'ms">'+body+'</g>');
+  var a=P(0,1,zb+l.t/2);labels.push({x:a[0],y:a[1]+off,l:l,i:i});
+  z+=l.t+1});
+ drawnIds=newIds;
+ /* labels: a tidy right-aligned column on the left, one leader per layer */
+ var lx=V.cx-V.wn/2-26,rows=labels.slice().sort(function(a,b){return a.y-b.y}),ly=[],sp=phone?30:26,fs=phone?13:11,fs2=phone?11:9.5;
  rows.forEach(function(r,i){var y=r.y;if(i&&y<ly[i-1]+sp)y=ly[i-1]+sp;ly.push(y)});
- var labs='';rows.forEach(function(r,i){labs+='<polyline class="bd-lead" data-i="'+r.i+'" points="'+r.x.toFixed(1)+','+r.y.toFixed(1)+' '+(lx-8).toFixed(1)+','+ly[i].toFixed(1)+' '+lx.toFixed(1)+','+ly[i].toFixed(1)+'"/>'+'<text class="bd-lbl" data-i="'+r.i+'" data-k="'+r.l.k+'" x="'+(lx+4).toFixed(1)+'" y="'+(ly[i]+3.5).toFixed(1)+'"><tspan class="n"'+fs+'>'+esc(r.l.name)+'</tspan><tspan class="s" x="'+(lx+4).toFixed(1)+'" dy="'+(ph?15:11)+'"'+fs2+'>'+esc(r.l.sub)+'</tspan></text>'});
- var tops=[];L.forEach(function(l,i){tops.push(iso(0,0,l.zt)[1]-i*gap)});var top=Math.min.apply(null,tops)-(S.exploded?14:10),bottom=iso(W,D,0)[1]+16,height=bottom-top+(ly.length?Math.max(0,ly[ly.length-1]+16-bottom):0);
- var vb=(minX-10).toFixed(1)+' '+top.toFixed(1)+' '+(lx+(ph?250:200)-minX+10).toFixed(1)+' '+height.toFixed(1);
- return '<svg class="bd-svg" viewBox="'+vb+'" role="img" aria-label="Roof assembly drawing">'+defs+'<g class="bd-shadow"><ellipse cx="'+iso(W/2,D/2,0)[0].toFixed(1)+'" cy="'+(iso(W/2,D/2,0)[1]+6).toFixed(1)+'" rx="'+(W*.95).toFixed(1)+'" ry="'+(D*.42).toFixed(1)+'" fill="rgba(0,106,108,.06)"/></g>'+gs.join('')+labs+'</svg>'}
+ var labs='';rows.forEach(function(r,i){labs+='<polyline class="bd-lead" data-i="'+r.i+'" points="'+(lx+6).toFixed(1)+','+ly[i].toFixed(1)+' '+(lx+14).toFixed(1)+','+ly[i].toFixed(1)+' '+r.x.toFixed(1)+','+r.y.toFixed(1)+'"/><circle class="bd-leadp" data-i="'+r.i+'" cx="'+r.x.toFixed(1)+'" cy="'+r.y.toFixed(1)+'" r="2"/>'+
+  '<text class="bd-lbl" data-i="'+r.i+'" data-k="'+r.l.k+'" x="'+lx.toFixed(1)+'" y="'+(ly[i]-1).toFixed(1)+'" text-anchor="end"><tspan class="n" style="font-size:'+fs+'px">'+esc(r.l.name)+'</tspan><tspan class="s" x="'+lx.toFixed(1)+'" dy="'+(fs+1)+'" style="font-size:'+fs2+'px">'+esc(r.l.role+(r.l.sub?', '+r.l.sub:''))+'</tspan></text>'});
+ var top=Math.min.apply(null,L.map(function(l,i){return -(l.t+ (i?L.slice(0,i).reduce(function(a,x){return a+x.t+1},0):0))-i*gap}))-26,bottom=V.dh+18,height=Math.max(bottom-top,(ly.length?ly[ly.length-1]+14:0)-top);
+ var lw=0;rows.forEach(function(r){lw=Math.max(lw,r.l.name.length*fs*.6,(r.l.role+', '+(r.l.sub||'')).length*fs2*.56)});var minX=lx-lw-12,vb=minX.toFixed(1)+' '+top.toFixed(1)+' '+(V.cx+V.wn/2+24-minX).toFixed(1)+' '+height.toFixed(1);
+ var sh=P(.5,.62,0);
+ return '<svg class="bd-svg" viewBox="'+vb+'" role="img" aria-label="Roof assembly drawing">'+defs+'<ellipse cx="'+sh[0].toFixed(1)+'" cy="'+(sh[1]+12).toFixed(1)+'" rx="'+(V.wn*.52).toFixed(1)+'" ry="'+(V.dh*.3).toFixed(1)+'" fill="rgba(0,60,62,.16)" filter="url(#bdBlur)"/>'+gs.join('')+labs+'</svg>'}
 
-/* ---------- step panels ---------- */
-function opt(v,label,sub,cur,extra){return '<button type="button" class="bd-opt" data-v="'+esc(v)+'" aria-pressed="'+(v===cur)+'" '+(extra||'')+'><b>'+esc(label)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>'}
-function popt(name,cur,field,tag){var p=prod(name);return '<button type="button" class="bd-opt bd-prod" data-f="'+field+'" data-v="'+esc(name)+'" aria-pressed="'+(name===cur)+'"><span class="bd-img">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<span>PG</span>')+'</span>'+(tag?'<em>'+esc(tag)+'</em>':'')+'<b>'+esc(name)+'</b><small>'+esc(p.type||'Polyglass product')+'</small></button>'}
-function sopt(o,cur,field){var p=pslug(o[0]);return '<button type="button" class="bd-opt bd-prod" data-f="'+field+'" data-v="'+esc(o[0])+'" aria-pressed="'+(o[0]===cur)+'"><span class="bd-img">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<span>PG</span>')+'</span><b>'+esc(o[1])+'</b><small>'+esc(o[2])+'</small></button>'}
-function group(label,inner,cls){return '<div class="bd-group"><span class="bd-gl">'+esc(label)+'</span><div class="bd-opts'+(cls?' '+cls:'')+'">'+inner+'</div></div>'}
-function issue(txt,kind){return '<div class="bd-issue '+(kind||'')+'"><i>'+(kind==='block'?'!':kind==='ok'?'✓':'i')+'</i><div>'+txt+'</div></div>'}
-function head(k,h,p){return '<span class="bd-k">'+esc(k)+'</span><h2>'+h+'</h2><p class="bd-p">'+p+'</p>'}
-function moaOpts(list,cur,field){return list.map(function(m){return opt(m,MOA_NAMES[m]||m,'',cur,'data-f="'+field+'"')}).join('')}
-
+/* ---------- controls ---------- */
+function thumb(p,sw){return '<span class="bd-th"'+(sw?' style="background:'+sw+'"':'')+'>'+(p&&p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span>'}
+/* a custom dropdown: items = [{v,label,sub,group,img,sw}] */
+function dd(field,items,cur,placeholder){var c=items.filter(function(i){return i.v===cur})[0];
+ var h='<div class="bd-dd" data-dd="'+field+'"><button type="button" class="bd-dd-b" aria-haspopup="listbox" aria-expanded="false">'+(c?thumb(c,c.sw)+'<span>'+esc(c.label)+'</span>':'<span class="ph">'+esc(placeholder||'Select')+'</span>')+'<i></i></button><div class="bd-dd-m" role="listbox">';
+ var g='';items.forEach(function(i){if(i.group&&i.group!==g){g=i.group;h+='<div class="bd-dd-g">'+esc(g)+'</div>'}h+='<button type="button" role="option" class="bd-dd-i'+(i.v===cur?' on':'')+'" data-f="'+field+'" data-v="'+esc(i.v)+'">'+thumb(i,i.sw)+'<span><b>'+esc(i.label)+'</b>'+(i.sub?'<small>'+esc(i.sub)+'</small>':'')+'</span></button>'});
+ return h+'</div></div>'}
+function field(label,inner,cls){return '<div class="bd-f'+(cls?' '+cls:'')+'"><span class="bd-fl">'+esc(label)+'</span>'+inner+'</div>'}
+function sel(f,opts,cur){return '<select data-f="'+f+'">'+opts.map(function(o){var v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select>'}
+function docs(name){var p=prod(name);if(!p.href)return '';return '<div class="bd-docs"><a href="'+p.href+'">Product page</a><a href="'+p.href+'">Data sheet</a><a href="#/page/safety-data-sheets">Safety data sheet</a></div>'}
+function moaItems(list){return list.map(function(m){return {v:m,label:MOA_NAMES[m]||m,sw:m==='None'?'#eee':m==='Mechanically Attached'?'#aeb6bc':m==='Foam Adhered'?'#f0c25a':m==='Hot Mop'?'#141414':m==='Cold Applied'?'#2b2b2b':m==='Heat Weld'?'#F7941D':m==='Self Adhered'?'#eef4f4':'#cfc9bc'}})}
+function prodItems(list,group){return list.map(function(n){var p=prod(n),d=DATA.details[n];return {v:n,label:n,sub:p.type||'',group:group||(d&&d.Modifier?d.Modifier+' modified bitumen':''),img:p.img}})}
+function slugItems(list){return list.map(function(o){var p=pslug(o[0]);return {v:o[0],label:o[1],sub:o[2]||p.type,img:p.img}})}
+function note(txt,kind){return '<div class="bd-note '+(kind||'')+'">'+txt+'</div>'}
+function head(n,title,p){return '<div class="bd-st">Step '+n+': '+title+'</div><p class="bd-p">'+p+'</p>'}
+function fastField(f,cur){return field('Fastener',dd(f,slugItems((FASTENERS[logicMat()]||FASTENERS.Steel).map(function(x){return [x[0],x[1],'']})),cur,'Select a fastener'))}
+function foamField(f,cur){return field('Foam adhesive',dd(f,slugItems(FOAM.map(function(x){return [x[0],x[1],'']})),cur,'Select an adhesive'))}
 var PANELS={
- project:function(){var terms=Object.keys(DATA.warranty[S.type]||{}).sort(function(a,b){return +a-+b});
-  return head('Step 1','Project and <em>warranty</em>','The warranty you choose decides which Polyglass products the system can use. This demo covers low-slope (2:12 or less) modified bitumen roofs.')+
-  '<div class="bd-row"><label>Project name<input type="text" data-f="name" value="'+esc(S.name)+'" placeholder="Optional"></label><label>Job type<select data-f="job">'+['New construction','Re-roof (tear-off)','Recover'].map(function(j){return '<option'+(j===S.job?' selected':'')+'>'+j+'</option>'}).join('')+'</select></label></div>'+
-  group('Warranty type',opt('Roofing System','Roofing System warranty','Polyglass system warranty covering the listed products',S.type,'data-f="type"')+opt('Labor & Material','Labor and Material warranty','Labor and material coverage for the listed products',S.type,'data-f="type"'))+
-  group('Warranty term',terms.map(function(t){return opt(t,t+' years','',S.term,'data-f="term"')}).join(''))+
-  issue('Low slope only. Steep-slope and waterproofing systems are not part of this demo yet.','ok')},
- deck:function(){return head('Step 2','What is the <em>deck</em>?','The deck sets which attachment methods are allowed above it. Steel decks, for example, take a self-adhered vapor retarder or none at all.')+
-  group('Deck type',DATA.decks.map(function(d){return opt(d.t,d.t,d.m+' deck',S.deck,'data-f="deck"')}).join(''))},
- temp:function(){if(!S.deck)return head('Step 3','Vapor retarder','Choose a deck first.');var moas=DATA.deckTemp[S.deck]||[],typeKeys=S.temp&&S.temp!=='None'?Object.keys(DATA.tempProducts[S.temp]||{}):[];
-  var h=head('Step 3','Vapor retarder or <em>temporary roof</em>','Optional. A vapor retarder over the deck can also serve as a temporary roof while the rest of the system goes in. Options follow the SPARC deck table for a '+esc(S.deck)+' deck.')+group('Attachment to the deck',moaOpts(moas,S.temp,'temp'));
-  if(S.temp&&S.temp!=='None'){typeKeys.forEach(function(tk){h+=group(tk==='Self Adhered'?'Self-adhered sheets':tk+' sheets',(DATA.tempProducts[S.temp][tk]||[]).map(function(n){return popt(n,S.tempProd,'tempProd',tk)}).join(''),'wide')})}
-  if(S.temp==='None')h+=issue('No vapor retarder. The membrane rules below will treat the deck as bare.','ok');
+ deck:function(){return head(1,'Deck','The deck is the structure the roof is built on. It decides which attachment methods are allowed above it.')+field('Select a material',dd('deck',DATA.decks.map(function(d){return {v:d.t,label:d.t,sub:d.m+' deck',sw:d.m==='Steel'?'#aab2b8':d.m==='Wood'?'#cfa468':d.m==='Gypsum'?'#e3ded2':'#c2bdb2'}}),S.deck,'Select a deck'))},
+ temp:function(){var moas=DATA.deckTemp[S.deck]||[],h=head(2,'Vapor Retarder','Optional. A vapor retarder over the deck limits moisture drive and can serve as a temporary roof while the system goes in. Options follow the SPARC deck table for a '+esc(S.deck)+' deck.');
+  h+=field('Select an attachment',dd('temp',moaItems(moas),S.temp,'Select an attachment'));
+  if(S.temp&&S.temp!=='None'){var items=[];Object.keys(DATA.tempProducts[S.temp]||{}).forEach(function(tk){items=items.concat(prodItems(DATA.tempProducts[S.temp][tk],tk==='Self Adhered'?'Self-adhered sheets':tk+' sheets'))});h+=field('Select a material',dd('tempProd',items,S.tempProd,'Select a sheet'))+docs(S.tempProd)}
+  if(S.temp==='None')h+=note('No vapor retarder. The membrane rules will treat the deck as bare.');
   return h},
- ins:function(){var tkey=S.temp==='Heat Weld'?'Heat Welded':S.temp,moas=DATA.tempToIns[tkey]||DATA.tempToIns['None'],h=head('Step 4','<em>Insulation</em>','How the insulation is attached limits what can go on top of it. Loose-laid boards, for example, need a mechanically attached cover board to hold them down.');
-  h+=group('Attachment',moaOpts(moas,S.insMOA,'insMOA'));
-  if(S.insMOA&&S.insMOA!=='None'){h+=group('Insulation',DATA.insTypes.map(function(t){return t.t==='Polytherm'?sopt(['polytherm','Polytherm','Polyglass polyiso board'],S.insType==='Polytherm'?'polytherm':'','insTypeP'):opt(t.t,t.t,'By others',S.insType,'data-f="insType"')}).join(''),'wide');
-   h+='<div class="bd-group"><div class="bd-row"><label>Board thickness<select data-f="insThk">'+INS_THK.map(function(t){return '<option'+(t===S.insThk?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label><label>Layers<select data-f="insLayers"><option'+(S.insLayers==='1'?' selected':'')+'>1</option><option'+(S.insLayers==='2'?' selected':'')+'>2</option></select></label></div><p class="bd-fine">R-values are on the Polytherm data sheet; the configurator does not calculate them.</p></div>';
-   if(S.insMOA==='Mechanically Attached')h+=group('Fastener',(FASTENERS[logicMat()]||FASTENERS.Steel).map(function(f){return sopt(f,S.insFast,'insFast')}).join('')+sopt(PLATE,PLATE[0],'none'),'wide');
-   if(S.insMOA==='Foam Adhered')h+=group('Foam adhesive',FOAM.map(function(f){return sopt(f,S.insFoam,'insFoam')}).join(''),'wide');
-   if(S.insMOA==='Hot Mop')h+=issue('Hot asphalt (Type III or IV) is supplied by others.','ok')}
-  if(S.insMOA==='None')h+=issue('No insulation. The membrane goes onto the deck or cover board directly.','ok');
+ ins:function(){var tkey=S.temp==='Heat Weld'?'Heat Welded':(S.temp||'None'),moas=DATA.tempToIns[tkey]||DATA.tempToIns['None'],h=head(3,'Insulation','Polyiso insulation gives a high R-value with less thickness and weight. How it is attached limits what can go on top of it.');
+  h+=field('Select an attachment',dd('insMOA',moaItems(moas),S.insMOA,'Select an attachment'));
+  if(S.insMOA&&S.insMOA!=='None'){h+=field('Select a material',dd('insType',DATA.insTypes.map(function(t){return t.t==='Polytherm'?{v:'Polytherm',label:'Polytherm',sub:'Polyglass polyiso board',img:pslug('polytherm').img,group:'Polyglass'}:{v:t.t,label:t.t,sub:'By others',group:'Other manufacturers',sw:'#d9d3c1'}}),S.insType,'Select insulation'));
+   if(S.insType)h+='<div class="bd-row">'+field('Thickness',sel('insThk',INS_THK,S.insThk))+field('Layers',sel('insLayers',['1','2'],S.insLayers))+'</div>'+(S.insType==='Polytherm'?docs('Polytherm'):'')+'<p class="bd-fine">R-values are on the Polytherm data sheet; the configurator does not calculate them.</p>';
+   if(S.insMOA==='Mechanically Attached')h+=fastField('insFast',S.insFast)+(S.height?'':note('Set the building height in Configuration to see the denser perimeter pattern.'));
+   if(S.insMOA==='Foam Adhered')h+=foamField('insFoam',S.insFoam);
+   if(S.insMOA==='Hot Mop')h+=note('Hot asphalt (Type III or IV) is supplied by others.');
+   if(S.insMOA==='Loose Laid')h+=note('Loose-laid boards need a mechanically attached cover board on top.','warn')}
+  if(S.insMOA==='None')h+=note('No insulation. The membrane goes onto the deck or cover board directly.');
   return h},
- cb:function(){var moas=DATA.insToCB[S.insMOA||'None']||[],h=head('Step 5','<em>Cover board</em>','A cover board gives the membrane a firm, even surface. Options follow the insulation attachment: '+esc(MOA_NAMES[S.insMOA]||'none')+'.');
-  if(S.insMOA==='Loose Laid')h+=issue('Loose-laid insulation must be held down by a mechanically attached cover board.','');
-  var list=moas.slice();if(S.insMOA!=='Loose Laid'&&list.indexOf('None')<0)list.push('None');
-  h+=group('Attachment',moaOpts(list,S.cbMOA,'cbMOA'));
-  if(S.cbMOA&&S.cbMOA!=='None'){h+=group('Board',CB_OPTS.map(function(o){return sopt(o,S.cb,'cb')}).join(''),'wide');
-   if(S.cbMOA==='Mechanically Attached')h+=group('Fastener',(FASTENERS[logicMat()]||FASTENERS.Steel).map(function(f){return sopt(f,S.cbFast,'cbFast')}).join('')+sopt(PLATE,PLATE[0],'none'),'wide');
-   if(S.cbMOA==='Foam Adhered')h+=group('Foam adhesive',FOAM.map(function(f){return sopt(f,S.cbFoam,'cbFoam')}).join(''),'wide')}
+ cb:function(){var moas=(DATA.insToCB[S.insMOA||'None']||[]).slice();if(S.insMOA!=='Loose Laid'&&moas.indexOf('None')<0)moas.push('None');
+  var h=head(4,'Cover Board','A cover board gives the membrane a firm, even surface and adds hail, fire and wind resistance. Options follow the insulation attachment.');
+  h+=field('Select an attachment',dd('cbMOA',moaItems(moas),S.cbMOA,'Select an attachment'));
+  if(S.cbMOA&&S.cbMOA!=='None'){h+=field('Select a material',dd('cb',slugItems(CB_OPTS),S.cb,'Select a board'));if(S.cb)h+=docs(pslug(S.cb).name)||'<div class="bd-docs"><a href="#/product/'+S.cb+'">Product page</a></div>';
+   if(S.cbMOA==='Mechanically Attached')h+=fastField('cbFast',S.cbFast);if(S.cbMOA==='Foam Adhered')h+=foamField('cbFoam',S.cbFoam)}
   return h},
- base:function(){var moas=baseMOAs(),h=head('Step 6','<em>Base</em> sheet','The first membrane ply. Allowed attachment comes from the SPARC assembly logic for a '+esc(logicMat().toLowerCase())+' deck with '+esc(S.temp==='None'?'no vapor retarder':(MOA_NAMES[S.temp]||'').toLowerCase()+' vapor retarder')+', '+esc(S.insMOA==='None'?'no insulation':(MOA_NAMES[S.insMOA]||'').toLowerCase()+' insulation')+' and '+esc(S.cbMOA==='None'?'no cover board':(MOA_NAMES[S.cbMOA]||'').toLowerCase()+' cover board')+'.');
-  if(logicMat()!==deckMat())h+=issue('The assembly logic table has rows for steel, wood and concrete decks. '+esc(deckMat())+' is shown with the concrete rules until Polyglass confirms its own.','');
-  if(!moas.length)return h+issue('The SPARC assembly logic has no approved base sheet attachment for this combination. Go back and change the insulation or cover board attachment.','block');
-  h+=group('Attachment',moaOpts(moas,S.baseMOA,'baseMOA'));
-  if(primerRequired())h+=issue('Deck primer is required for this assembly. It is added under Accessories.','');
-  if(S.baseMOA){var list=filterByMOA(wlist('Base Sheet'),S.baseMOA);h+=list.length?group('Base sheets in the '+S.term+'-year '+S.type+' warranty',list.map(function(n){return popt(n,S.base,'base',DATA.details[n]&&DATA.details[n].Modifier)}).join(''),'wide'):issue('No base sheet in the '+S.term+'-year '+S.type+' warranty is listed for '+esc(MOA_NAMES[S.baseMOA].toLowerCase())+' attachment. Try another attachment or term.','block')}
+ base:function(){var moas=baseMOAs(),h=head(5,'Base Sheet','The first membrane ply. Attachment options come from the SPARC assembly logic for this deck, vapor retarder, insulation and cover board.');
+  if(logicMat()!==deckMat())h+=note('The assembly logic covers steel, wood and concrete decks. '+esc(deckMat())+' uses the concrete rules until Polyglass confirms its own.','warn');
+  if(!moas.length)return h+note('No approved base sheet attachment for this combination. Go back and change the insulation or cover board attachment.','block');
+  h+=field('Select an attachment',dd('baseMOA',moaItems(moas),S.baseMOA,'Select an attachment'));
+  if(primerRequired())h+=note('Deck primer is required for this assembly. It is added under Accessories.');
+  if(S.baseMOA){var list=filterByMOA(wlist('Base Sheet'),S.baseMOA);h+=list.length?field('Select a material',dd('base',prodItems(list),S.base,'Select a base sheet'))+docs(S.base):note('No base sheet in the '+S.term+'-year '+S.type+' warranty is listed for '+esc(MOA_SHORT[S.baseMOA])+' attachment. Try another attachment or term.','block')}
   return h},
- ply:function(){var h=head('Step 7','<em>Interply</em> sheet','Optional middle ply for a three-ply system. Longer warranty terms usually call for it.');
-  h+=group('Include an interply?',opt('no','Two-ply system','Base sheet and cap sheet',S.plyOn,'data-f="plyOn"')+opt('yes','Three-ply system','Base, interply and cap sheet',S.plyOn,'data-f="plyOn"'));
-  if(S.plyOn==='yes'){var moas=upperMOAs();h+=group('Attachment',moaOpts(moas,S.plyMOA,'plyMOA'));if(S.plyMOA){var list=filterByMOA(wlist('Interply Sheet'),S.plyMOA);h+=list.length?group('Interply sheets in the warranty',list.map(function(n){return popt(n,S.ply,'ply',DATA.details[n]&&DATA.details[n].Modifier)}).join(''),'wide'):issue('No interply sheet in this warranty is listed for '+esc(MOA_NAMES[S.plyMOA].toLowerCase())+' attachment.','block')}}
+ ply:function(){var h=head(6,'Interply','Optional middle ply for a three-ply system. Longer warranty terms usually call for it.');
+  h+=field('System build-up',dd('plyOn',[{v:'no',label:'Two-ply system',sub:'Base sheet and cap sheet',sw:'#404a4c'},{v:'yes',label:'Three-ply system',sub:'Base, interply and cap sheet',sw:'#4a5557'}],S.plyOn,'Select'));
+  if(S.plyOn==='yes'){h+=field('Select an attachment',dd('plyMOA',moaItems(upperMOAs()),S.plyMOA,'Select an attachment'));if(S.plyMOA){var list=filterByMOA(wlist('Interply Sheet'),S.plyMOA);h+=list.length?field('Select a material',dd('ply',prodItems(list),S.ply,'Select an interply'))+docs(S.ply):note('No interply sheet in this warranty is listed for '+esc(MOA_SHORT[S.plyMOA])+' attachment.','block')}}
   return h},
- cap:function(){var moas=upperMOAs(),h=head('Step 8','<em>Cap</em> sheet','The weathering surface. Granulated APP or SBS caps; FR grades for fire-rated assemblies, white and bright-white grades for reflectivity.');
-  h+=group('Attachment',moaOpts(moas,S.capMOA,'capMOA'));
-  if(S.capMOA){var list=filterByMOA(wlist('Cap Sheet'),S.capMOA);h+=list.length?group('Cap sheets in the '+S.term+'-year '+S.type+' warranty',list.map(function(n){return popt(n,S.cap,'cap',DATA.details[n]&&DATA.details[n].Modifier)}).join(''),'wide'):issue('No cap sheet in this warranty is listed for '+esc(MOA_NAMES[S.capMOA].toLowerCase())+' attachment.','block')}
+ cap:function(){var h=head(7,'Cap Sheet','The weathering surface. Granulated APP or SBS cap sheets; FR grades for fire-rated assemblies, white grades for reflectivity.');
+  h+=field('Select an attachment',dd('capMOA',moaItems(upperMOAs()),S.capMOA,'Select an attachment'));
+  if(S.capMOA){var list=filterByMOA(wlist('Cap Sheet'),S.capMOA);h+=list.length?field('Select a material',dd('cap',prodItems(list),S.cap,'Select a cap sheet'))+docs(S.cap):note('No cap sheet in this warranty is listed for '+esc(MOA_SHORT[S.capMOA])+' attachment.','block')}
   return h},
- acc:function(){var h=head('Step 9','<em>Accessories</em>','Primer, adhesives, flashing and edge metal that complete the system. Lists come from the warranty matrix for this term.'),anyCold=[S.baseMOA,S.plyMOA,S.capMOA].indexOf('Cold Applied')>=0,anySA=[S.baseMOA,S.plyMOA,S.capMOA,S.temp].indexOf('Self Adhered')>=0;
-  h+=group('Flashing',wlist('Flashing').map(function(n){return popt(n,S.flashing,'flashing')}).join(''),'wide');
-  h+=group('Primer'+(primerRequired()?' (required for this deck)':anySA?' (recommended under self-adhered sheets)':''),wlist('Primer').map(function(n){return popt(n,S.primer,'primer')}).join('')+(primerRequired()?'':opt('','No primer','',S.primer,'data-f="primer"')),'wide');
-  if(anyCold)h+=group('Cold-applied adhesive',wlist('Adhesive').map(function(n){return popt(n,S.adhesive,'adhesive')}).join(''),'wide');
-  h+=group('Cement for details',wlist('Accessories').map(function(n){return popt(n,S.cement,'cement')}).join('')+opt('','None','',S.cement,'data-f="cement"'),'wide');
-  h+=group('Edge metal (optional)',[['polyforza-drip-edge','PolyForza Drip Edge','Drip edge for modified systems'],['polyforza-standard-fascia','PolyForza Standard Fascia','Fascia'],['polyforza-coping','PolyForza Coping','Parapet coping']].map(function(o){return sopt(o,S.edge,'edge')}).join('')+opt('','None','',S.edge,'data-f="edge"'),'wide');
-  h+=group('Granules for laps and details',sopt(['pg-granules','PG Granules','Matching granules'],S.granules,'granules')+opt('','None','',S.granules,'data-f="granules"'),'wide');
+ acc:function(){var h=head(8,'Accessories','Flashing, primer, adhesives and edge metal that complete the system. Lists come from the warranty matrix for this term.'),anyCold=[S.baseMOA,S.plyMOA,S.capMOA].indexOf('Cold Applied')>=0,anySA=[S.baseMOA,S.plyMOA,S.capMOA,S.temp].indexOf('Self Adhered')>=0;
+  h+=field('Flashing',dd('flashing',prodItems(wlist('Flashing'),'Flashing'),S.flashing,'Select flashing'));
+  h+=field('Primer'+(primerRequired()?' (required for this deck)':anySA?' (recommended under self-adhered sheets)':''),dd('primer',prodItems(wlist('Primer'),'Primers').concat(primerRequired()?[]:[{v:'',label:'No primer',sw:'#eee'}]),S.primer,'Select a primer'));
+  if(anyCold)h+=field('Cold-applied adhesive',dd('adhesive',prodItems(wlist('Adhesive'),'Adhesives'),S.adhesive,'Select an adhesive'));
+  h+=field('Cement for details',dd('cement',prodItems(wlist('Accessories'),'Cements').concat([{v:'',label:'None',sw:'#eee'}]),S.cement,'Select'));
+  h+=field('Edge metal (optional)',dd('edge',slugItems([['polyforza-drip-edge','PolyForza Drip Edge',''],['polyforza-standard-fascia','PolyForza Standard Fascia',''],['polyforza-coping','PolyForza Coping','']]).concat([{v:'',label:'None',sw:'#eee'}]),S.edge,'Select'));
+  h+=field('Granules for laps and details',dd('granules',slugItems([['pg-granules','PG Granules','Matching granules']]).concat([{v:'',label:'None',sw:'#eee'}]),S.granules,'Select'));
   return h},
- review:function(){var L=layers(),h=head('Step 10','<em>Review</em> the system','Everything below is built from your choices and the SPARC tables. Check it, then send the package.');
-  h+='<div class="bd-tblw"><table class="bd-tbl"><thead><tr><th>#</th><th>Layer</th><th>Product</th><th>Attachment</th></tr></thead><tbody>'+L.slice().reverse().map(function(l,i){return '<tr><td>'+(L.length-i)+'</td><td>'+esc(l.role)+'</td><td>'+(prod(l.name).href?'<a href="'+prod(l.name).href+'">'+esc(l.name)+'</a>':esc(l.name))+'</td><td>'+esc(l.moa?MOA_NAMES[l.moa]||l.moa:'Structure')+'</td></tr>'}).join('')+'</tbody></table></div>';
+ review:function(){var L=layers(),h=head(9,'Review','Everything below is built from your choices and the SPARC tables. Check it, then send the package.');
+  h+='<div class="bd-tblw"><table class="bd-tbl"><thead><tr><th>Layer</th><th>Material</th><th>Attachment</th></tr></thead><tbody>'+L.slice().reverse().map(function(l){return '<tr><td>'+esc(l.role)+'</td><td>'+(prod(l.name).href?'<a href="'+prod(l.name).href+'">'+esc(l.name)+'</a>':esc(l.name))+'</td><td>'+esc(l.moa?MOA_NAMES[l.moa]||l.moa:'Structure')+'</td></tr>'}).join('')+'</tbody></table></div>';
   var acc=[];[['Fastener',S.insFast||S.cbFast],['Plates',(S.insFast||S.cbFast)?PLATE[0]:''],['Foam adhesive',S.insFoam||S.cbFoam],['Edge metal',S.edge],['Granules',S.granules]].forEach(function(a){if(a[1])acc.push([a[0],pslug(a[1])])});
   [['Flashing',S.flashing],['Primer',S.primer],['Cold adhesive',S.adhesive],['Cement',S.cement]].forEach(function(a){if(a[1])acc.push([a[0],prod(a[1])])});
   if(acc.length)h+='<div class="bd-sec"><h3>Accessories</h3><div class="bd-tblw"><table class="bd-tbl"><tbody>'+acc.map(function(a){return '<tr><td>'+esc(a[0])+'</td><td>'+(a[1].href?'<a href="'+a[1].href+'">'+esc(a[1].name)+'</a>':esc(a[1].name))+'</td></tr>'}).join('')+'</tbody></table></div></div>';
   var mem=L.filter(function(l){return l.sheet&&DATA.details[l.name]});
-  if(mem.length){var cols=[['Modifier','Type'],['Mat','Reinforcement'],['ASTM','ASTM'],['TopSurface','Top'],['BottomSurface','Bottom'],['ThicknessMM','mm'],['WeightLB','lb/roll'],['NetCoverageFT','ft² cover']];
+  if(mem.length){var cols=[['Modifier','Type'],['Mat','Reinforcement'],['ASTM','ASTM'],['TopSurface','Top'],['ThicknessMM','mm'],['WeightLB','lb/roll']];
    h+='<div class="bd-sec"><h3>Membrane details</h3><div class="bd-tblw"><table class="bd-tbl"><thead><tr><th>Product</th>'+cols.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>'+mem.map(function(l){var d=DATA.details[l.name];return '<tr><td>'+esc(l.name)+'</td>'+cols.map(function(c){return '<td>'+esc(d[c[0]]||'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
-   var ap=[['UL','UL'],['FM','FM'],['ICCES','ICC-ES'],['FBC','FBC'],['MiamiDade','Miami-Dade'],['TDI','TDI'],['CRRC','CRRC'],['Title24','Title 24']];
+   var ap=[['UL','UL'],['FM','FM'],['ICCES','ICC-ES'],['FBC','FBC'],['MiamiDade','Miami-Dade'],['TDI','TDI'],['CRRC','CRRC']];
    h+='<div class="bd-tblw"><table class="bd-tbl"><thead><tr><th>Approvals</th>'+ap.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>'+mem.map(function(l){var d=DATA.details[l.name];return '<tr><td>'+esc(l.name)+'</td>'+ap.map(function(c){return '<td class="'+(d[c[0]]==='True'?'y':'n')+'">'+(d[c[0]]==='True'?'Yes':'–')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>'}
   var plies=S.plyOn==='yes'?'ThreePly':'TwoPly',vr=S.temp&&S.temp!=='None',dr=DATA.drawings.filter(function(d){return d.f.indexOf('Membrane')>=0&&d.f.indexOf(plies)>=0&&(vr?/Vapor/.test(d.l):!/Vapor/.test(d.l))});
-  h+='<div class="bd-sec"><h3>Detail drawings ('+dr.length+')</h3><p class="bd-p">Low-slope membrane details for a '+(plies==='TwoPly'?'two':'three')+'-ply system'+(vr?' with a vapor retarder':'')+'. The live tool attaches the CAD and PDF files.</p><div class="bd-chips">'+dr.map(function(d){return '<span title="'+esc(d.n)+'">'+esc(d.l)+'</span>'}).join('')+'</div><p class="bd-fine"><a href="#/page/detail-drawings">Detail drawing library</a></p></div>';
+  h+='<div class="bd-sec"><h3>Detail drawings ('+dr.length+')</h3><p class="bd-p">Low-slope details for a '+(plies==='TwoPly'?'two':'three')+'-ply system'+(vr?' with a vapor retarder':'')+'. The live tool attaches the CAD and PDF files.</p><div class="bd-chips">'+dr.map(function(d){return '<span title="'+esc(d.n)+'">'+esc(d.l.replace(/ \d Ply Application.*$/,''))+'</span>'}).join('')+'</div></div>';
   var mod=DATA.details[S.cap]&&DATA.details[S.cap].Modifier,spec=DATA.spec.filter(function(s){return mod==='APP'?/07 52 13/.test(s[1]):mod==='SBS'?/07 52 16/.test(s[1]):false});
-  h+='<div class="bd-sec"><h3>Specification</h3><p class="bd-p">'+(spec.length?esc(spec[0][1])+' (MasterFormat). ':'MasterFormat section depends on the cap sheet. ')+'Warranty: '+esc(S.term)+'-year '+esc(S.type)+', low slope.</p></div>';
-  h+='<div class="bd-sec"><h3>Documents</h3><div class="bd-chips">'+L.filter(function(l){return prod(l.name).href}).map(function(l){return '<a href="'+prod(l.name).href+'">'+esc(l.name)+' data sheet</a>'}).join('')+'<a href="#/page/system-warranties-matrix">Warranty matrix</a><a href="#/page/specifications">Specifications</a></div></div>';
+  h+='<div class="bd-sec"><h3>Specification and warranty</h3><p class="bd-p">'+(spec.length?esc(spec[0][1])+' (MasterFormat). ':'')+esc(S.term)+'-year '+esc(S.type)+' warranty, low slope. <a href="#/page/system-warranties-matrix">Warranty matrix</a></p></div>';
   return h},
- send:function(){var sd=S.send,h=head('Step 11','<em>Send</em> the package','Choose what to include and who it goes to. This prototype prepares the package and lets you print or copy it; it does not email anything yet.');
-  if(S.sent){h+=issue('<b>Package prepared.</b> In the live SPARC tool this would be emailed to '+esc(sd.email)+' with the files attached. The prototype has no email backend, so use Print or Copy below.','ok');
-   h+='<div class="bd-out"><div class="bd-row"><button type="button" class="bd-btn" data-act="print">Print or save as PDF</button><button type="button" class="bd-btn ghost" data-act="copy">Copy summary</button><button type="button" class="bd-btn ghost" data-act="again">Edit and resend</button></div><textarea readonly id="bdSummary">'+esc(summaryText())+'</textarea></div>';return h}
-  h+='<form class="bd-form" id="bdSend"><label>Your name<input type="text" data-s="name" value="'+esc(sd.name)+'" required></label><label>Email<input type="email" data-s="email" value="'+esc(sd.email)+'" required></label><label>Company<input type="text" data-s="company" value="'+esc(sd.company)+'"></label><label>Project name<input type="text" data-f="name" value="'+esc(S.name)+'"></label><label class="full">Notes<textarea data-s="notes" rows="3">'+esc(sd.notes)+'</textarea></label>';
-  h+='<div class="full"><span class="bd-gl">Include</span><div class="bd-opts">'+[['summary','System summary'],['pds','Product data sheets'],['sds','Safety data sheets'],['drawings','Detail drawings'],['spec','Specification'],['warranty','Warranty sample']].map(function(c){return '<label class="bd-chk"><input type="checkbox" data-inc="'+c[0]+'"'+(sd.inc[c[0]]?' checked':'')+'>'+c[1]+'</label>'}).join('')+'</div></div>';
-  h+='<div class="full"><button type="submit" class="bd-btn">Prepare the package</button></div></form><p class="bd-fine">Nothing is sent to Polyglass from this prototype. Email delivery, CRM hand-off and file attachments need the SPARC backend.</p>';
+ send:function(){var sd=S.send,h=head(10,'Send','Choose what to include and where it goes. This prototype prepares the package and lets you print or copy it; it does not email anything yet.');
+  if(S.sent){h+=note('<b>Package prepared.</b> In the live SPARC tool this would be emailed to '+esc(sd.email)+' with the files attached. The prototype has no email backend, so use Print or Copy.','ok');
+   h+='<div class="bd-out"><div class="bd-row"><button type="button" class="bd-btn" data-act="print">Print or save as PDF</button><button type="button" class="bd-btn ghost" data-act="copy">Copy summary</button><button type="button" class="bd-btn ghost" data-act="again">Edit</button></div><textarea readonly id="bdSummary">'+esc(summaryText())+'</textarea></div>';return h}
+  h+='<form class="bd-form" id="bdSend"><label>Project name<input type="text" data-f="name" value="'+esc(S.name)+'"></label><label>Project address<input type="text" data-s="address" value="'+esc(sd.address)+'"></label><label>Company name<input type="text" data-s="company" value="'+esc(sd.company)+'"></label><label>Company phone<input type="text" data-s="phone" value="'+esc(sd.phone)+'"></label><label>Your name<input type="text" data-s="name" value="'+esc(sd.name)+'" required></label><label>Company email<input type="email" data-s="email" value="'+esc(sd.email)+'" required></label><label class="full">Notes<textarea data-s="notes" rows="3">'+esc(sd.notes)+'</textarea></label>';
+  h+='<div class="full"><span class="bd-fl">Include</span><div class="bd-chks">'+[['summary','System summary'],['pds','Product data sheets'],['sds','Safety data sheets'],['drawings','Detail drawings'],['spec','Specification'],['warranty','Warranty sample']].map(function(c){return '<label class="bd-chk"><input type="checkbox" data-inc="'+c[0]+'"'+(sd.inc[c[0]]?' checked':'')+'>'+c[1]+'</label>'}).join('')+'</div></div>';
+  h+='<div class="full"><button type="submit" class="bd-btn">Send package</button></div></form><p class="bd-fine">Nothing is sent to Polyglass from this prototype. Email delivery, CRM hand-off and file attachments need the SPARC backend.</p>';
   return h}
 };
-function summaryText(){var L=layers(),o=[];o.push('POLYGLASS ROOF SYSTEM SUMMARY (prototype)');o.push('Project: '+(S.name||'(unnamed)')+'  |  Job: '+S.job);o.push('Warranty: '+S.term+'-year '+S.type+', low slope');o.push('');o.push('ASSEMBLY (top to bottom)');L.slice().reverse().forEach(function(l,i){o.push((L.length-i)+'. '+l.name+' - '+l.sub)});o.push('');o.push('ACCESSORIES');
+function summaryText(){var L=layers(),o=[];o.push('POLYGLASS ROOF SYSTEM SUMMARY (prototype)');o.push('Project: '+(S.name||'(unnamed)')+'  |  Job: '+S.job+(S.height?'  |  Height: '+S.height+' ft':''));o.push('Warranty: '+S.term+'-year '+S.type+', low slope');o.push('');o.push('ASSEMBLY (top to bottom)');L.slice().reverse().forEach(function(l,i){o.push((L.length-i)+'. '+l.role+': '+l.name+(l.sub?' ('+l.sub+')':''))});o.push('');o.push('ACCESSORIES');
  [['Fastener',S.insFast||S.cbFast?pslug(S.insFast||S.cbFast).name:''],['Plates',S.insFast||S.cbFast?PLATE[1]:''],['Foam adhesive',S.insFoam||S.cbFoam?pslug(S.insFoam||S.cbFoam).name:''],['Flashing',S.flashing],['Primer',S.primer],['Cold adhesive',S.adhesive],['Cement',S.cement],['Edge metal',S.edge?pslug(S.edge).name:''],['Granules',S.granules?pslug(S.granules).name:'']].forEach(function(a){if(a[1])o.push('- '+a[0]+': '+a[1])});
- o.push('');o.push('Includes: '+Object.keys(S.send.inc).filter(function(k){return S.send.inc[k]}).join(', '));o.push('Prepared for: '+S.send.name+' <'+S.send.email+'>'+(S.send.company?', '+S.send.company:''));if(S.send.notes)o.push('Notes: '+S.send.notes);o.push('');o.push('Rules: Polyglass SPARC matrix tables (deck, vapor retarder, insulation, cover board, assembly logic, warranty matrix).');return o.join('\n')}
+ o.push('');o.push('Includes: '+Object.keys(S.send.inc).filter(function(k){return S.send.inc[k]}).join(', '));o.push('Prepared for: '+S.send.name+' <'+S.send.email+'>'+(S.send.company?', '+S.send.company:''));if(S.send.notes)o.push('Notes: '+S.send.notes);o.push('');o.push('Rules: Polyglass SPARC matrix tables.');return o.join('\n')}
+
+/* ---------- configuration dialog ---------- */
+function configHTML(){var terms=Object.keys(DATA.warranty[S.type]||{}).sort(function(a,b){return +a-+b});
+ function radios(f,opts,cur){return '<div class="bd-radios">'+opts.map(function(o){return '<label class="bd-radio"><input type="radio" name="'+f+'" data-cf="'+f+'" value="'+esc(o[0])+'"'+(o[0]===cur?' checked':'')+'><span><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></label>'}).join('')+'</div>'}
+ return '<div class="bd-modal" id="bdConfig" role="dialog" aria-modal="true" aria-labelledby="bdConfigT"><div class="bd-modal-c"><div class="bd-modal-h"><h3 id="bdConfigT">Configuration</h3>'+(S.configured?'<button type="button" class="bd-x" data-act="cfg-close" aria-label="Close">×</button>':'')+'</div><div class="bd-modal-b">'+
+  '<h4>Membrane type</h4>'+radios('mod',[['Any','Any modified bitumen','Show APP and SBS products'],['APP','APP','Plastomeric, heat-welded systems'],['SBS','SBS','Elastomeric, heat-welded, hot or cold applied, self-adhered']],S.mod)+
+  '<h4>Job type</h4>'+radios('job',JOBS.map(function(j){return [j[0],j[0],j[1]]}),S.job)+
+  '<h4>Warranty</h4><div class="bd-row"><label class="bd-cf">Type<select data-cf="type">'+['Roofing System','Labor & Material'].map(function(t){return '<option'+(t===S.type?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label><label class="bd-cf">Term<select data-cf="term">'+terms.map(function(t){return '<option value="'+t+'"'+(t===S.term?' selected':'')+'>'+t+' years</option>'}).join('')+'</select></label></div>'+
+  '<h4>Optional</h4><div class="bd-row"><label class="bd-cf">Project name<input type="text" data-cf="name" value="'+esc(S.name)+'" placeholder="Optional"></label><label class="bd-cf">Building height<select data-cf="height">'+HEIGHTS.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===S.height?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label></div>'+
+  '</div><div class="bd-modal-f"><button type="button" class="bd-btn" data-act="cfg-ok">OK</button></div></div></div>'}
+function issueHTML(list){return '<div class="bd-modal" id="bdIssue" role="dialog" aria-modal="true"><div class="bd-modal-c sm"><div class="bd-modal-h"><span class="bd-warn">!</span><h3>Design issue</h3><button type="button" class="bd-x" data-act="issue-close" aria-label="Close">×</button></div><div class="bd-modal-b">'+list.map(function(i){return '<p>'+esc(i.text)+'</p><button type="button" class="bd-btn ghost sm" data-go="'+stepIndex(i.step)+'" data-act="issue-close">Go to '+esc(STEPS[stepIndex(i.step)][1])+'</button>'}).join('')+'<p class="bd-fine">Need help? Contact your Polyglass technical representative.</p></div></div></div>'}
 
 /* ---------- shell and events ---------- */
 var root=null;
 function render(){
- if(!root)return;var cur=STEPS[S.step][0],fb=firstBlocked();
- var steps=STEPS.map(function(s,i){return '<button type="button" data-go="'+i+'" class="'+(i===S.step?'cur':'')+(i<S.step&&stepOk(s[0])?' done':'')+'"'+(canGo(i)?'':' disabled')+'><i>'+(i+1)+'</i>'+s[1]+'</button>'}).join('');
- var html='<nav class="bd-steps" aria-label="Steps">'+steps+'</nav><div class="bd-panel">'+PANELS[cur]()+'<div class="bd-nav"><div>'+(S.step>0?'<button type="button" class="bd-btn ghost" data-go="'+(S.step-1)+'">Back</button>':'')+'</div><div>'+(S.step<STEPS.length-1?'<button type="button" class="bd-btn" data-go="'+(S.step+1)+'"'+(stepOk(cur)?'':' disabled')+'>Continue</button>':'')+'</div></div></div>';
- var left=root.querySelector('.bd-flow');left.innerHTML=html;
- var st=root.querySelector('.bd-art');st.innerHTML=drawStack();
+ if(!root)return;var cur=STEPS[S.step][0],fb=firstBlocked(),iss=issues();
+ var rail='<ol class="bd-rail">'+STEPS.map(function(s,i){var done=i<S.step&&stepOk(s[0]);return '<li class="'+(i===S.step?'cur':'')+(done?' done':'')+(i<=S.step?' reached':'')+'"><button type="button" data-go="'+i+'"'+(canGo(i)?'':' disabled')+'><i>'+(i+1)+'</i><span>'+s[1]+'</span></button></li>'}).join('')+'</ol>';
+ var panel='<div class="bd-ctl">'+PANELS[cur]()+(iss.length&&cur!=='review'&&cur!=='send'?'<div class="bd-note block"><b>Design issue.</b> '+esc(iss[0].text)+' <button type="button" class="bd-link" data-go="'+stepIndex(iss[0].step)+'">Go to '+esc(STEPS[stepIndex(iss[0].step)][1])+'</button></div>':'')+'</div><div class="bd-nav">'+(S.step>0?'<button type="button" class="bd-btn ghost" data-go="'+(S.step-1)+'">Back</button>':'')+'<button type="button" class="bd-btn ghost" data-act="reset">Reset</button>'+(S.step<STEPS.length-1?'<button type="button" class="bd-btn" data-act="next"'+(stepOk(cur)?'':' disabled')+'>Next</button>':'')+'</div>';
+ root.querySelector('.bd-railw').innerHTML=rail;root.querySelector('.bd-top').classList.toggle('wide',cur==='review'||cur==='send');root.querySelector('.bd-left').innerHTML=panel;
+ root.querySelector('.bd-art').innerHTML=drawStack();
+ var L=layers(),plies=(S.base?1:0)+(S.plyOn==='yes'&&S.ply?1:0)+(S.cap?1:0);
+ root.querySelector('.bd-meta').innerHTML='<span><b>'+esc(S.term)+'-year</b> '+esc(S.type)+'</span><span>'+plies+' pl'+(plies===1?'y':'ies')+'</span>'+(iss.length?'<span class="iss">'+iss.length+' design issue'+(iss.length>1?'s':'')+'</span>':'');
+ root.querySelector('.bd-badge').textContent=(S.mod==='Any'?'Modified bitumen':S.mod)+'  |  '+S.job+(S.height?'  |  '+S.height+' ft':'');
  root.querySelector('[data-tog="exp"]').setAttribute('aria-pressed',String(!!S.exploded));root.querySelector('[data-tog="stk"]').setAttribute('aria-pressed',String(!S.exploded));
- var sub=root.querySelector('.bd-stack-h small');var nl=layers().length;sub.textContent=nl?nl+(nl===1?' layer':' layers'):'';
+ modals().innerHTML=S.configured?'':configHTML();
  save()}
+function reset(){var keep={type:S.type,term:S.term,mod:S.mod,job:S.job,height:S.height,name:S.name};S=fresh();Object.assign(S,keep);S.configured=false;drawnIds={};render()}
 function setField(f,v){
- if(f==='type'||f==='term'){S[f]=v;if(f==='type'&&!DATA.warranty[S.type][S.term])S.term=Object.keys(DATA.warranty[S.type])[0];S.base=S.ply=S.cap='';S.flashing=S.primer=S.adhesive=S.cement=''}
- else if(f==='deck'){S.deck=v;S.temp=S.tempProd='';S.insFast=S.cbFast='';S.baseMOA=S.base=S.plyMOA=S.ply=S.capMOA=S.cap=''}
+ if(f==='deck'){S.deck=v;S.temp=S.tempProd='';S.insFast=S.cbFast='';S.baseMOA=S.base=S.plyMOA=S.ply=S.capMOA=S.cap=''}
  else if(f==='temp'){S.temp=v;S.tempProd='';S.insMOA='';S.baseMOA=S.base=S.plyMOA=S.ply=S.capMOA=S.cap=''}
  else if(f==='insMOA'){S.insMOA=v;if(v==='None')S.insType=S.insFast=S.insFoam='';S.cbMOA=S.cb='';S.baseMOA=S.base=S.plyMOA=S.ply=S.capMOA=S.cap=''}
- else if(f==='insTypeP'){S.insType='Polytherm'}
  else if(f==='cbMOA'){S.cbMOA=v;if(v==='None')S.cb=S.cbFast=S.cbFoam='';S.baseMOA=S.base=S.plyMOA=S.ply=S.capMOA=S.cap=''}
  else if(f==='baseMOA'){S.baseMOA=v;S.base='';S.plyMOA=S.ply=S.capMOA=S.cap=''}
  else if(f==='plyOn'){S.plyOn=v;if(v==='no')S.plyMOA=S.ply=''}
  else if(f==='plyMOA'){S.plyMOA=v;S.ply=''}
  else if(f==='capMOA'){S.capMOA=v;S.cap=''}
- else if(f==='none'){return}
  else S[f]=v;
  if(S.step>firstBlocked())S.step=firstBlocked();
  S.sent=false;render()}
-function go(i){if(i<0||i>=STEPS.length||!canGo(i))return;S.step=i;render();try{root.querySelector('.bd-flow').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function go(i){if(i<0||i>=STEPS.length||!canGo(i))return;S.step=i;render();if(innerWidth<1000)try{root.querySelector('.bd-left').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function next(){var iss=issues(),cur=STEPS[S.step][0];if(iss.length&&(cur==='cb'||cur==='base'||cur==='ins')){modals().innerHTML=issueHTML(iss);return}go(S.step+1)}
+function closeDD(){root.querySelectorAll('.bd-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('.bd-dd-b').setAttribute('aria-expanded','false')})}
+function modals(){var m=document.getElementById('bdModals');if(!m){m=document.createElement('div');m.id='bdModals';m.className='bd';document.body.appendChild(m);m.addEventListener('click',onClick);m.addEventListener('input',onInput)}if(!root||!document.body.contains(root))m.innerHTML='';return m}
+function onClick(e){
+  var t=e.target;
+  var db=t.closest('.bd-dd-b');if(db){var d=db.parentElement,open=d.classList.contains('open');closeDD();if(!open){d.classList.add('open');db.setAttribute('aria-expanded','true')}return}
+  var di=t.closest('.bd-dd-i');if(di){closeDD();setField(di.dataset.f,di.dataset.v);return}
+  if(!t.closest('.bd-dd'))closeDD();
+  var a=t.closest('[data-act]');
+  if(a){var act=a.dataset.act;
+   if(act==='next')next();
+   else if(act==='reset')reset();
+   else if(act==='cfg-ok'){S.configured=true;render()}
+   else if(act==='cfg-close'){S.configured=true;render()}
+   else if(act==='cfg-open'){S.configured=false;render()}
+   else if(act==='issue-close'){var m=modals().querySelector('#bdIssue');m&&m.remove();var g=a.dataset.go;if(g!=null)go(+g)}
+   else if(act==='print')window.print();
+   else if(act==='copy'){var ta=root.querySelector('#bdSummary');ta&&ta.select();try{navigator.clipboard&&navigator.clipboard.writeText(ta.value)}catch(err){}a.textContent='Copied'}
+   else if(act==='again'){S.sent=false;render()}
+   return}
+  var b=t.closest('[data-go]');if(b){e.preventDefault();go(+b.dataset.go);return}
+  var tg=t.closest('[data-tog]');if(tg){S.exploded=tg.dataset.tog==='exp';render();return}
+  var lb=t.closest('.bd-layer,.bd-lbl');if(lb){var k=lb.dataset.k,i=stepIndex(k);if(canGo(i))go(i)}
+}
 function bind(){
- root.addEventListener('click',function(e){
-  var b=e.target.closest('[data-go]');if(b&&root.contains(b)){e.preventDefault();go(+b.dataset.go);return}
-  var o=e.target.closest('.bd-opt');if(o){e.preventDefault();setField(o.dataset.f,o.dataset.v);return}
-  var t=e.target.closest('[data-tog]');if(t){S.exploded=t.dataset.tog==='exp';render();return}
-  var a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='print')window.print();else if(a.dataset.act==='copy'){var ta=root.querySelector('#bdSummary');ta&&ta.select();try{navigator.clipboard&&navigator.clipboard.writeText(ta.value)}catch(err){}a.textContent='Copied'}else if(a.dataset.act==='again'){S.sent=false;render()}return}
-  var lb=e.target.closest('.bd-layer,.bd-lbl');if(lb){var k=lb.dataset.k,i=stepIndex(k);if(canGo(i))go(i)}
- });
- root.addEventListener('input',function(e){var el=e.target;if(el.dataset.f){S[el.dataset.f]=el.value;if(el.dataset.f==='insThk'||el.dataset.f==='insLayers'){render()}else save()}if(el.dataset.s){S.send[el.dataset.s]=el.value;save()}if(el.dataset.inc){S.send.inc[el.dataset.inc]=el.checked;save()}});
+ root.addEventListener('click',onClick);
+ if(!window.__pgBuildHash){window.__pgBuildHash=1;addEventListener('hashchange',function(){if(!/^#\/build/.test(location.hash)){var m=document.getElementById('bdModals');if(m)m.innerHTML=''}})}
+ root.addEventListener('input',onInput);
  root.addEventListener('change',function(e){var el=e.target;if(el.tagName==='SELECT'&&el.dataset.f){S[el.dataset.f]=el.value;render()}});
- root.addEventListener('submit',function(e){if(e.target.id==='bdSend'){e.preventDefault();if(!S.send.name||!S.send.email){return}S.sent=true;render()}});
- root.addEventListener('mouseover',function(e){var g=e.target.closest('.bd-layer,.bd-lbl,.bd-lead');if(!g)return;var i=g.dataset.i;root.querySelectorAll('.bd-layer,.bd-lead').forEach(function(x){x.classList.toggle('hi',x.dataset.i===i)})});
- root.addEventListener('mouseout',function(e){if(e.target.closest('.bd-layer,.bd-lbl,.bd-lead'))root.querySelectorAll('.hi').forEach(function(x){x.classList.remove('hi')})})}
-function shell(){return '<div class="v-crumb"><a href="#/">Home</a><span>/</span><span>Build a System</span></div><div class="v-head"><div class="v-kick">Roof system configurator</div><h1 class="v-h1">Build your <em>roof system</em></h1><p class="v-intro">Pick the deck, the attachment at every layer and the warranty you want. The configurator keeps you inside the Polyglass SPARC rules and builds the submittal package as you go.</p></div><div class="bd-top"><div class="bd-stack"><div class="bd-stack-h"><div><b>Assembly</b> <small></small></div><div class="bd-tog"><button type="button" data-tog="exp" aria-pressed="true">Exploded</button><button type="button" data-tog="stk" aria-pressed="false">Stacked</button></div></div><div class="bd-art"></div><div class="bd-legend"><span><i style="background:#d7dcdf;border:1px solid #7d868c"></i>Screw and plate</span><span><i style="background:#f2c35b"></i>Foam adhesive beads</span><span><i style="background:#141414"></i>Hot asphalt</span><span><i style="background:#F7941D"></i>Heat-welded lap</span><span><i style="background:#e8f1f1;border:1px solid #9aa4ab"></i>Release film</span></div></div><div class="bd-flow"></div></div><p class="bd-src">Prototype for Polyglass review. Rules follow the SPARC matrix tables supplied by Polyglass (deck types, temporary roof, insulation, cover board, assembly logic, product attachment methods, product details and the warranty matrix). Where a table has no row for a combination the configurator says so instead of guessing. Waterproofing systems, steep slope, R-value targeting and email delivery are not in this demo.</p>'}
+ root.addEventListener('submit',function(e){if(e.target.id==='bdSend'){e.preventDefault();if(!S.send.name||!S.send.email)return;S.sent=true;render()}});
+ root.addEventListener('mouseover',function(e){var g=e.target.closest('.bd-layer,.bd-lbl,.bd-lead');if(!g)return;var i=g.dataset.i;root.querySelectorAll('.bd-layer,.bd-lead,.bd-lbl,.bd-leadp').forEach(function(x){x.classList.toggle('hi',x.dataset.i===i)})});
+ root.addEventListener('mouseout',function(e){if(e.target.closest('.bd-layer,.bd-lbl,.bd-lead'))root.querySelectorAll('.hi').forEach(function(x){x.classList.remove('hi')})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDD()})}
+function onInput(e){var el=e.target;if(el.dataset.cf){S[el.dataset.cf]=el.value;if(el.dataset.cf==='type'&&!DATA.warranty[S.type][S.term]){S.term=Object.keys(DATA.warranty[S.type])[0]}if(el.type!=='text'){S.base=S.ply=S.cap='';S.flashing=S.primer=S.adhesive=S.cement='';if(S.step>firstBlocked())S.step=firstBlocked();var sc=modals().querySelector('.bd-modal-b').scrollTop;render();var mb=modals().querySelector('.bd-modal-b');if(mb)mb.scrollTop=sc}else save();return}
+  if(el.dataset.f&&el.tagName!=='SELECT'){S[el.dataset.f]=el.value;save()}if(el.dataset.s){S.send[el.dataset.s]=el.value;save()}if(el.dataset.inc){S.send.inc[el.dataset.inc]=el.checked;save()}}
+function shell(){return '<div class="bd-hd"><div><div class="bd-kick">Roof system configurator</div><h1 class="bd-h1">Build your <em>roof system</em></h1></div><button type="button" class="bd-btn ghost sm" data-act="cfg-open">Configuration</button></div><div class="bd-railw"></div><div class="bd-top"><div class="bd-left"></div><div class="bd-stage"><div class="bd-stage-h"><div class="bd-meta"></div><div class="bd-badge"></div></div><div class="bd-art"></div><div class="bd-stage-f"><div class="bd-legend"><span><i style="background:#d7dcdf;border:1px solid #7d868c"></i>Screw and plate</span><span><i style="background:#f0c25a"></i>Foam adhesive</span><span><i style="background:#141414"></i>Hot asphalt</span><span><i style="background:#F7941D"></i>Heat-welded lap</span><span><i style="background:#eef4f4;border:1px solid #9aa4ab"></i>Release film</span></div><div class="bd-tog"><button type="button" data-tog="exp" aria-pressed="true">Exploded</button><button type="button" data-tog="stk" aria-pressed="false">Stacked</button></div></div></div></div><p class="bd-src">Prototype for Polyglass review. Rules follow the SPARC matrix tables supplied by Polyglass (deck types, temporary roof, insulation, cover board, assembly logic, product attachment methods, product details and the warranty matrix). Where a table has no row for a combination the configurator says so instead of guessing. Fastener layouts are illustrative; the approved pattern comes from the system approval. Waterproofing, steep slope, R-value targeting and email delivery are not in this demo.</p>'}
 window.__pgBuild=function(container){
- container.innerHTML='<div class="bd" id="bdRoot">'+shell()+'</div>';root=container.querySelector('#bdRoot');
+ container.innerHTML='<div class="bd" id="bdRoot">'+shell()+'</div>';root=container.querySelector('#bdRoot');drawnIds={};
  PRODS=window.__pgFl&&window.__pgFl.P||null;
- var flow=root.querySelector('.bd-flow');flow.innerHTML='<div class="bd-panel"><p class="bd-p">Loading the SPARC rules…</p></div>';
+ var left=root.querySelector('.bd-left');left.innerHTML='<div class="bd-ctl"><p class="bd-p">Loading the SPARC rules…</p></div>';
  bind();
- if(DP)DP.then(render,function(){flow.innerHTML='<div class="bd-panel">'+issue('The rules file (sparc-data.json) could not be loaded. Check the connection and reload.','block')+'</div>'});
- else{DP=fetch('sparc-data.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){DATA=d});DP.then(render,function(){DP=null;flow.innerHTML='<div class="bd-panel">'+issue('The rules file (sparc-data.json) could not be loaded. Check the connection and reload.','block')+'</div>'})}
-};
+ var fail=function(){DP=null;left.innerHTML='<div class="bd-ctl">'+note('The rules file (sparc-data.json) could not be loaded. Check the connection and reload.','block')+'</div>'};
+ if(!DP)DP=fetch('sparc-data.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){DATA=d});
+ DP.then(render,fail)};
 })();
 </script>
 </body>

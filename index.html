@@ -1408,8 +1408,8 @@ html.pg-phone #view .v-card .v-tile .v-noimg{position:absolute;left:0;right:0;to
 .bd-svg .bd-lbl tspan.n{font-weight:800}
 .bd-svg .bd-lbl tspan.s{fill:rgba(0,106,108,.62)}
 .bd-layer{transition:transform .9s cubic-bezier(.2,.7,.2,1);cursor:pointer;transform-box:fill-box;transform-origin:center}
-.bd-layer.bd-in{animation:bdDrop .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes bdDrop{from{opacity:0;translate:0 -70px}to{opacity:1;translate:0 0}}
+.bd-layer.bd-in{animation:bdDrop .45s cubic-bezier(.25,.6,.3,1) both}
+@keyframes bdDrop{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
 .bd-layer.hi{filter:brightness(1.07) drop-shadow(0 0 6px rgba(247,148,29,.6))}
 .bd-lead{stroke:rgba(0,106,108,.4);stroke-width:1;fill:none;transition:stroke .3s}
 .bd-leadp{fill:rgba(0,106,108,.5)}
@@ -1489,6 +1489,34 @@ html.pg-phone #view .v-card .v-tile .v-noimg{position:absolute;left:0;right:0;to
 @media (min-width:1001px) and (max-width:1120px){.navpill{gap:0}.navpill .nv>a{padding:8px 7px;font-size:.82rem!important;letter-spacing:.04em}.hdr-rep{white-space:nowrap}}
 /* tablets: the CTA carousel track must not widen the page */
 #view{overflow-x:hidden}
+
+/* drawing style variants */
+.bd[data-style="D"] .bd-svg polygon,.bd[data-style="D"] .bd-svg ellipse,.bd[data-style="D"] .bd-svg circle,.bd[data-style="D"] .bd-svg path{fill:#f6f8fc;stroke:#13335e;stroke-width:.8}
+.bd[data-style="D"] .bd-svg polygon[fill^="url(#bdHatch"]{fill:url(#bdHatch)}.bd[data-style="D"] .bd-svg polygon[fill="url(#bdHatch2)"]{fill:url(#bdHatch2)}
+.bd[data-style="D"] .bd-svg rect[fill="url(#bdGrid)"]{fill:url(#bdGrid);stroke:none}
+.bd[data-style="D"] .bd-svg line,.bd[data-style="D"] .bd-svg polyline{stroke:#13335e}.bd[data-style="D"] .bd-svg pattern#bdGrid path{stroke:rgba(19,51,94,.09);fill:none}.bd[data-style="D"] .bd-svg text{stroke-width:6px}
+.bd[data-style="D"] .bd-svg text{fill:#13335e;font-family:var(--mono,ui-monospace,monospace)}.bd[data-style="D"] .bd-svg .bd-lbl tspan.s{fill:rgba(19,51,94,.6)}
+.bd[data-style="D"] .bd-svg ellipse[filter]{display:none}.bd[data-style="D"] .bd-svg circle{fill:#f6f8fc;opacity:.25}.bd[data-style="D"] .bd-svg .bd-lbl text,.bd[data-style="D"] .bd-svg text{paint-order:stroke;stroke:#fbfcfe;stroke-width:4px;stroke-linejoin:round}.bd[data-style="D"] .bd-svg polygon[fill="url(#bdSheen)"]{display:none}
+.bd[data-style="D"] .bd-stage{background:#fbfcfe}
+.bd[data-style="E"] .bd-stage{background:radial-gradient(ellipse at 50% 20%,#0b4a4c,#032425 70%);border-color:transparent}
+.bd[data-style="E"] .bd-svg text{fill:#fff}.bd[data-style="E"] .bd-svg .bd-lbl tspan.s{fill:rgba(255,255,255,.6)}.bd[data-style="E"] .bd-lead{stroke:rgba(255,255,255,.5)}.bd[data-style="E"] .bd-leadp{fill:#fff}
+.bd[data-style="E"] .bd-meta span,.bd[data-style="E"] .bd-legend,.bd[data-style="E"] .bd-badge{color:rgba(255,255,255,.8)}.bd[data-style="E"] .bd-meta span{background:rgba(255,255,255,.1)}.bd[data-style="E"] .bd-meta span b{color:#fff}
+.bd[data-style="E"] .bd-stage-f{border-color:rgba(255,255,255,.15)}.bd[data-style="E"] .bd-tog{background:rgba(255,255,255,.15)}.bd[data-style="E"] .bd-tog button{color:#fff}.bd[data-style="E"] .bd-tog button[aria-pressed="true"]{background:#F7941D}
+.bd[data-style="C"] .bd-stage{background:linear-gradient(180deg,#fff,#eef0ea)}
+.bd[data-style="A"] .bd-stage{background:linear-gradient(180deg,#fff 0,#f5f3ed 100%)}
+
+.bd-card rect{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.18);stroke-width:1;transition:fill .2s}
+.bd-card.hi rect{fill:rgba(247,148,29,.22);stroke:#F7941D}
+.bd-card .bd-num{fill:#F7941D}.bd-card .bd-numt{fill:#0b2a2b;font-weight:700}
+.bd-card .n{fill:#fff;font-weight:700}.bd-card .s{fill:rgba(255,255,255,.62)}
+.bd[data-style="E"] .bd-lead{stroke:rgba(255,255,255,.35);stroke-width:1}.bd[data-style="E"] .bd-lead.hi{stroke:#F7941D}.bd[data-style="E"] .bd-leadp{fill:#F7941D}
+
+/* print: option 5 falls back to a white stage */
+html.bd-printing .bd[data-style="E"] .bd-stage{background:#fff!important}
+html.bd-printing .bd[data-style="E"] .bd-svg text,html.bd-printing .bd-card .n{fill:#0b2a2b}html.bd-printing .bd-card .s{fill:#4a5c5d}
+html.bd-printing .bd-card rect{fill:#f3f6f5;stroke:#cfd8d6}html.bd-printing .bd[data-style="E"] .bd-lead{stroke:#7a8c8c}
+html.bd-printing .bd[data-style="E"] .bd-meta span,html.bd-printing .bd[data-style="E"] .bd-legend,html.bd-printing .bd[data-style="E"] .bd-badge{color:#0b2a2b}html.bd-printing .bd[data-style="E"] .bd-meta span{background:#eef2f1}
+html.bd-printing .bd[data-style="E"] .bd-layer{filter:none}
 </style>
 </head>
 <body>
@@ -6427,10 +6455,13 @@ function layers(){
 var drawnIds={};
 function fastGrid(){var pat=DATA.fastPat[fastPer()]||DATA.fastPat['8'],pts=[],boards=[[0,.5,0,.5],[.5,1,0,.5],[0,.25,.5,1],[.25,.75,.5,1],[.75,1,.5,1]];
  boards.forEach(function(b){var w=b[1]-b[0],full=w>=.49;pat.pts.forEach(function(q){var u=b[0]+(q[1]/96)*.5,v=b[2]+(q[0]/48)*.5;if(full||(u>=b[0]+.01&&u<=b[1]-.01))pts.push([u,v])})});return pts}
-function drawStack(){
+function drawStack(forPrint){
  var L=layers();if(!L.length)return '<div class="bd-empty"><b>'+(S.form==='Waterproofing'?'Pick an application':S.form==='Coating'?'Pick a coating':'Pick a deck')+'</b><span>Your assembly will build up here, layer by layer.</span></div>';
- var phone=innerWidth<700;V={cx:phone?300:380,yFar:0,wf:phone?250:300,wn:phone?370:440,dh:phone?110:126,k:1};
- var gap=S.exploded?(phone?12:16):0,z=0,gs=[],labels=[],newIds={};
+ var phone=innerWidth<700,ST=window.__bdStyle==null?'E':window.__bdStyle,FX=!forPrint;V={cx:phone?300:380,yFar:0,wf:phone?250:300,wn:phone?370:440,dh:phone?110:126,k:1};
+ if(ST==='B'){V.k=1.9;V.dh=phone?100:112}if(ST==='C'){V.wf=phone?210:240;V.wn=phone?380:470;V.dh=phone?150:190}
+ var gap=S.exploded?(ST==='B'?6:ST==='C'?10:(phone?12:16)):0,z=0,gs=[],labels=[],newIds={};
+ function topPoly(zz){return [P(0,0,zz),P(1,0,zz),P(1,1,zz),P(0,1,zz)].map(pt).join(' ')}
+ function frontPoly(zz,t){return [P(0,1,zz),P(1,1,zz),P(1,1,zz+t),P(0,1,zz+t)].map(pt).join(' ')}
  var defs='<defs>'+
   '<linearGradient id="bdSteelTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c1c6"/><stop offset=".5" stop-color="#d4dadd"/><stop offset="1" stop-color="#aab2b8"/></linearGradient>'+
   '<linearGradient id="bdSteelFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f989e"/><stop offset="1" stop-color="#5f6a71"/></linearGradient>'+
@@ -6440,7 +6471,18 @@ function drawStack(){
   '<linearGradient id="bdRollBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".5" stop-color="rgba(0,0,0,.05)"/><stop offset="1" stop-color="rgba(0,0,0,.4)"/></linearGradient>'+
   '<pattern id="bdDimple" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2" fill="rgba(255,255,255,.18)"/></pattern>'+
   '<radialGradient id="bdPlate" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#aeb6bc"/></radialGradient>'+
-  '<filter id="bdBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
+  '<filter id="bdBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>'+
+  '<filter id="bdSoft" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#00282a" flood-opacity=".35"/></filter>'+
+  '<filter id="bdGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0"/></filter>'+
+  '<filter id="bdBlotch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>'+
+  '<filter id="bdGlow" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter>'+
+  '<linearGradient id="bdSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>'+
+  '<pattern id="bdHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#13335e" stroke-width="1"/></pattern>'+
+  '<pattern id="bdHatch2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#13335e" stroke-width=".7"/></pattern>'+
+  '<pattern id="bdGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(19,51,94,.07)" stroke-width=".6"/></pattern>'+
+  '<linearGradient id="bdRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+  '<mask id="bdReflM"><rect x="-2000" y="-2000" width="4000" height="4000" fill="url(#bdRefl)"/></mask>'+
+  '</defs>';
  L.forEach(function(l,i){
   var zb=z,body='';
   if(l.moa==='Foam Adhered')body+=PARTS.beads(zb-.4,'#f0c25a');
@@ -6452,19 +6494,32 @@ function drawStack(){
   else if(l.sheet)body+=PARTS.sheet(zb,l.t,l.color,{laylines:l.laylines,granules:l.granules,white:l.white,weld:l.moa==='Heat Weld',film:l.film!=null?l.film:l.moa==='Self Adhered',roll:!l.noRoll});
   if(l.moa==='Mechanically Attached'&&l.fastDraw!==false)fastGrid().forEach(function(p){body+=PARTS.fastener(p[0],p[1],zb+l.t+.4,S.exploded?l.t+7:0)});
   var off=-(i*gap),isNew=!drawnIds[l.id];newIds[l.id]=1;
-  gs.push('<g class="bd-layer'+(isNew?' bd-in':'')+'" data-k="'+l.k+'" data-i="'+i+'" style="transform:translateY('+off+'px);animation-delay:'+(isNew?Math.min(i,4)*60:0)+'ms">'+body+'</g>');
+  if(FX&&(ST==='A'||ST==='C'||ST==='E')){var cid='bdcp'+i,tex=l.k==='deck'?'bdBlotch':(l.sheet?'bdGrain':'bdBlotch');body='<clipPath id="'+cid+'"><polygon points="'+topPoly(zb+l.t)+'"/></clipPath>'+body+'<g clip-path="url(#'+cid+')" style="mix-blend-mode:multiply"><rect x="-1000" y="-1000" width="3000" height="3000" filter="url(#'+tex+')" opacity="'+(l.sheet?.28:.2)+'"/></g><polygon points="'+topPoly(zb+l.t)+'" fill="url(#bdSheen)"/>'}
+  if(ST==='B'){body+='<polygon points="'+frontPoly(zb,l.t)+'" fill="'+shade(l.color||'#888',.55)+'" stroke="#1d2a2b" stroke-width=".8"/><polygon points="'+frontPoly(zb,l.t)+'" fill="url(#'+(l.sheet?'bdHatch2':'bdHatch')+')" opacity=".35"/>'}
+  if(ST==='D'){body+='<polygon points="'+frontPoly(zb,l.t)+'" fill="url(#'+(l.sheet?'bdHatch2':'bdHatch')+')"/>'}
+  var flt=!FX?'':ST==='A'||ST==='C'?' filter="url(#bdSoft)"':ST==='E'?' filter="url(#bdGlow)"':'';
+  gs.push('<g class="bd-layer'+(isNew?' bd-in':'')+'" data-k="'+l.k+'" data-i="'+i+'"'+flt+' style="transform:translateY('+off+'px);animation-delay:'+(isNew?Math.min(i,4)*60:0)+'ms">'+body+'</g>');
   var a=P(0,1,zb+l.t/2);labels.push({x:a[0],y:a[1]+off,l:l,i:i});
   z+=l.t+1});
  drawnIds=newIds;
  /* labels: a tidy right-aligned column on the left, one leader per layer */
- var lx=V.cx-V.wn/2-26,rows=labels.slice().sort(function(a,b){return a.y-b.y}),ly=[],sp=phone?30:26,fs=phone?13:11,fs2=phone?11:9.5;
+ var lx=V.cx-V.wn/2-26,rows=labels.slice().sort(function(a,b){return a.y-b.y}),ly=[],card=ST==='E',sp=card?(phone?40:36):(phone?30:26),fs=phone?13:11,fs2=phone?11:9.5,cw=card?(phone?196:236):0,ch=card?32:0;
  rows.forEach(function(r,i){var y=r.y;if(i&&y<ly[i-1]+sp)y=ly[i-1]+sp;ly.push(y)});
- var labs='';rows.forEach(function(r,i){labs+='<polyline class="bd-lead" data-i="'+r.i+'" points="'+(lx+6).toFixed(1)+','+ly[i].toFixed(1)+' '+(lx+14).toFixed(1)+','+ly[i].toFixed(1)+' '+r.x.toFixed(1)+','+r.y.toFixed(1)+'"/><circle class="bd-leadp" data-i="'+r.i+'" cx="'+r.x.toFixed(1)+'" cy="'+r.y.toFixed(1)+'" r="2"/>'+
+ var labs='';rows.forEach(function(r,i){
+  if(card){var cx0=lx-cw,n=rows.length-i,short=r.l.role+(r.l.sub?', '+r.l.sub:''),nm=r.l.name,mx=phone?30:38,mn=phone?22:32;if(short.length>mx)short=short.slice(0,mx-2).replace(/[ ,]+$/,'')+'\u2026';if(nm.length>mn)nm=nm.slice(0,mn-1).replace(/[ ,]+$/,'')+'\u2026';
+   labs+='<polyline class="bd-lead" data-i="'+r.i+'" points="'+(lx+2).toFixed(1)+','+ly[i].toFixed(1)+' '+(lx+14).toFixed(1)+','+ly[i].toFixed(1)+' '+r.x.toFixed(1)+','+r.y.toFixed(1)+'"/><circle class="bd-leadp" data-i="'+r.i+'" cx="'+r.x.toFixed(1)+'" cy="'+r.y.toFixed(1)+'" r="2.5"/>'+
+   '<g class="bd-lbl bd-card" data-i="'+r.i+'" data-k="'+r.l.k+'"><rect x="'+cx0.toFixed(1)+'" y="'+(ly[i]-ch/2).toFixed(1)+'" width="'+cw+'" height="'+ch+'" rx="7"/><circle class="bd-num" cx="'+(cx0+16).toFixed(1)+'" cy="'+ly[i].toFixed(1)+'" r="9"/><text class="bd-numt" x="'+(cx0+16).toFixed(1)+'" y="'+(ly[i]+3.5).toFixed(1)+'" text-anchor="middle" style="font-size:9.5px">'+n+'</text>'+
+   '<text x="'+(cx0+32).toFixed(1)+'" y="'+(ly[i]-2).toFixed(1)+'"><tspan class="n" style="font-size:'+fs+'px">'+esc(nm)+'</tspan><tspan class="s" x="'+(cx0+32).toFixed(1)+'" dy="'+(fs2+2)+'" style="font-size:'+fs2+'px">'+esc(short)+'</tspan></text></g>';return}
+  labs+='<polyline class="bd-lead" data-i="'+r.i+'" points="'+(lx+6).toFixed(1)+','+ly[i].toFixed(1)+' '+(lx+14).toFixed(1)+','+ly[i].toFixed(1)+' '+r.x.toFixed(1)+','+r.y.toFixed(1)+'"/><circle class="bd-leadp" data-i="'+r.i+'" cx="'+r.x.toFixed(1)+'" cy="'+r.y.toFixed(1)+'" r="2"/>'+
   '<text class="bd-lbl" data-i="'+r.i+'" data-k="'+r.l.k+'" x="'+lx.toFixed(1)+'" y="'+(ly[i]-1).toFixed(1)+'" text-anchor="end"><tspan class="n" style="font-size:'+fs+'px">'+esc(r.l.name)+'</tspan><tspan class="s" x="'+lx.toFixed(1)+'" dy="'+(fs+1)+'" style="font-size:'+fs2+'px">'+esc(r.l.role+(r.l.sub?', '+r.l.sub:''))+'</tspan></text>'});
  var top=Math.min.apply(null,L.map(function(l,i){return -(l.t+ (i?L.slice(0,i).reduce(function(a,x){return a+x.t+1},0):0))-i*gap}))-26,bottom=V.dh+18,height=Math.max(bottom-top,(ly.length?ly[ly.length-1]+14:0)-top);
- var lw=0;rows.forEach(function(r){lw=Math.max(lw,r.l.name.length*fs*.6,(r.l.role+', '+(r.l.sub||'')).length*fs2*.56)});var minX=lx-lw-12,vb=minX.toFixed(1)+' '+top.toFixed(1)+' '+(V.cx+V.wn/2+24-minX).toFixed(1)+' '+height.toFixed(1);
+ var lw=0;rows.forEach(function(r){lw=Math.max(lw,r.l.name.length*fs*.6,(r.l.role+', '+(r.l.sub||'')).length*fs2*.56)});if(card)lw=cw;var minX=lx-lw-12,vb=minX.toFixed(1)+' '+top.toFixed(1)+' '+(V.cx+V.wn/2+24-minX).toFixed(1)+' '+height.toFixed(1);
  var sh=P(.5,.62,0);
- return '<svg class="bd-svg" viewBox="'+vb+'" role="img" aria-label="Roof assembly drawing">'+defs+'<ellipse cx="'+sh[0].toFixed(1)+'" cy="'+(sh[1]+12).toFixed(1)+'" rx="'+(V.wn*.52).toFixed(1)+'" ry="'+(V.dh*.3).toFixed(1)+'" fill="rgba(0,60,62,.16)" filter="url(#bdBlur)"/>'+gs.join('')+labs+'</svg>'}
+ var bg=ST==='D'?'<rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#bdGrid)"/>':'';
+ var refl=FX&&ST==='E'?'<g mask="url(#bdReflM)" transform="translate(0 '+(2*(V.dh+2)).toFixed(1)+') scale(1 -1)" opacity=".55">'+gs.join('').replace(/class="bd-layer[^"]*"/g,'class="bd-refl"').replace(/ filter="url\(#bdGlow\)"/g,'')+'</g>':'';
+ var shadow=ST==='E'&&FX?'':'<ellipse cx="'+sh[0].toFixed(1)+'" cy="'+(sh[1]+12).toFixed(1)+'" rx="'+(V.wn*.52).toFixed(1)+'" ry="'+(V.dh*.3).toFixed(1)+'" fill="rgba(0,60,62,.16)" filter="url(#bdBlur)"/>';
+ if(ST==='E'&&FX)height+=V.dh*.6;
+ return '<svg class="bd-svg st-'+ST+'" viewBox="'+vb.replace(/ [\d.-]+$/,' '+height.toFixed(1))+'" role="img" aria-label="Roof assembly drawing">'+defs+bg+shadow+refl+gs.join('')+labs+'</svg>'}
 
 /* ---------- controls ---------- */
 function thumb(p,sw){return '<span class="bd-th"'+(sw?' style="background:'+sw+'"':'')+'>'+(p&&p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span>'}
@@ -6625,7 +6680,7 @@ function packageHTML(){var L=layers(),docs=[],seen={};
  var rev=(S.form==='Low Slope'?PANELS.review():reviewOther()).replace(/<div class="bd-st">[\s\S]*?<\/p>/,'').replace(/<div class="bd-sec"><h3>Share this system[\s\S]*?<\/div>/,'');
  var when=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
  return '<div class="bd-pk"><div class="bd-pk-cover"><div class="bd-pk-brand">POLYGLASS</div><h1>'+(S.form==='Waterproofing'?'Waterproofing':'Roof')+' system submittal package</h1><p class="bd-pk-sub">'+esc(S.name||'Untitled project')+(S.send.address?' · '+esc(S.send.address):'')+'</p><table class="bd-tbl bd-pk-meta"><tbody><tr><td>Prepared</td><td>'+when+'</td></tr>'+(S.send.company?'<tr><td>Company</td><td>'+esc(S.send.company)+'</td></tr>':'')+(S.send.name?'<tr><td>Contact</td><td>'+esc(S.send.name)+(S.send.email?', '+esc(S.send.email):'')+'</td></tr>':'')+'<tr><td>System</td><td>'+esc(S.form)+(S.form!=='Waterproofing'?', '+esc(S.job):'')+'</td></tr><tr><td>Warranty</td><td>'+esc(S.form==='Waterproofing'?(S.wterm?S.wterm+'-year '+S.wtype:'See membrane'):S.term+'-year '+S.type)+'</td></tr></tbody></table></div>'+
-  '<div class="bd-pk-art">'+drawStack()+'</div>'+rev+
+  '<div class="bd-pk-art">'+drawStack(true)+'</div>'+rev+
   '<div class="bd-sec"><h3>Documents in this package ('+docs.length+')</h3><div class="bd-tblw"><table class="bd-tbl"><thead><tr><th>Document</th><th>Product</th><th>File</th></tr></thead><tbody>'+docs.map(function(d){return '<tr><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td><td><a href="'+esc(d[2])+'">'+esc(d[2].split('/').pop())+'</a></td></tr>'}).join('')+'</tbody></table></div><p class="bd-fine">Detail drawings and the warranty matrix are listed above with their file links. The sample warranty certificate is issued by Polyglass with the registered warranty.</p></div></div>'}
 function printPackage(){var el=document.getElementById('bdPrint');if(!el){el=document.createElement('div');el.id='bdPrint';el.className='bd';document.body.appendChild(el)}el.innerHTML=packageHTML();document.documentElement.classList.add('bd-printing');var done=function(){document.documentElement.classList.remove('bd-printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(function(){window.print()},150)}
 function summaryText(){var L=layers(),o=[];o.push('POLYGLASS '+(S.form==='Waterproofing'?'WATERPROOFING':'ROOF')+' SYSTEM SUMMARY');o.push('Project: '+(S.name||'(unnamed)')+(S.form==='Waterproofing'?'  |  '+S.wapp+' on '+S.wsub:'  |  Job: '+S.job+(S.height?'  |  Height: '+S.height+' ft':'')));o.push('Warranty: '+(S.form==='Waterproofing'?S.wterm+'-year '+S.wtype:S.term+'-year '+S.type+', '+S.form.toLowerCase()));o.push('');o.push('ASSEMBLY (top to bottom)');L.slice().reverse().forEach(function(l,i){o.push((L.length-i)+'. '+l.role+': '+l.name+(l.sub?' ('+l.sub+')':''))});o.push('');o.push('ACCESSORIES');
@@ -6725,7 +6780,7 @@ function onInput(e){var el=e.target;if(el.dataset.anc){if(el.checked){if(S.wanc.
 function shell(){return '<div class="bd-hd"><div><div class="bd-kick">Roof system configurator</div><h1 class="bd-h1">Build your <em>roof system</em></h1></div><div class="bd-row"><button type="button" class="bd-btn ghost sm" data-act="cmp-show">Compare <span class="bd-cmp-n"></span></button><button type="button" class="bd-btn ghost sm" data-act="cfg-open">Configuration</button></div></div><div class="bd-railw"></div><div class="bd-top"><div class="bd-left"></div><div class="bd-stage"><div class="bd-stage-h"><div class="bd-meta"></div><div class="bd-badge"></div></div><div class="bd-art"></div><div class="bd-stage-f"><div class="bd-legend"><span><i style="background:#d7dcdf;border:1px solid #7d868c"></i>Screw and plate</span><span><i style="background:#f0c25a"></i>Foam adhesive</span><span><i style="background:#141414"></i>Hot asphalt</span><span><i style="background:#F7941D"></i>Heat-welded lap</span><span><i style="background:#eef4f4;border:1px solid #9aa4ab"></i>Release film</span></div><div class="bd-tog"><button type="button" data-tog="exp" aria-pressed="true">Exploded</button><button type="button" data-tog="stk" aria-pressed="false">Stacked</button></div></div></div></div>'}
 window.__pgBuild=function(container){
  readShare();
- container.innerHTML='<div class="bd" id="bdRoot">'+shell()+'</div>';root=container.querySelector('#bdRoot');drawnIds={};
+ container.innerHTML='<div class="bd" id="bdRoot" data-style="'+(window.__bdStyle==null?'E':window.__bdStyle)+'">'+shell()+'</div>';root=container.querySelector('#bdRoot');drawnIds={};
  PRODS=window.__pgFl&&window.__pgFl.P||null;
  var left=root.querySelector('.bd-left');left.innerHTML='<div class="bd-ctl"><p class="bd-p">Loading the SPARC rules…</p></div>';
  bind();

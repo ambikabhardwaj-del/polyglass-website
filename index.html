@@ -1600,6 +1600,8 @@ html.bd-printing .bd[data-style="E"] .bd-layer{filter:none}
  .bd-ctl .bd-row>.bd-btn{flex:1 1 auto}
 }
 @media (min-width:701px) and (max-width:1100px){.bd-rail{min-width:0!important}.bd-rail button{font-size:.64rem;padding:0 2px}}
+
+.bd-modal-b,.bd-dd-m,.bd-railw,.bd-tblw{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -6618,7 +6620,7 @@ function drawStack(forPrint){
 function thumb(p,sw){return '<span class="bd-th"'+(sw?' style="background:'+sw+'"':'')+'>'+(p&&p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span>'}
 /* a custom dropdown: items = [{v,label,sub,group,img,sw}] */
 function dd(field,items,cur,placeholder){var c=items.filter(function(i){return i.v===cur})[0];
- var h='<div class="bd-dd" data-dd="'+field+'"><button type="button" class="bd-dd-b" aria-haspopup="listbox" aria-expanded="false">'+(c?thumb(c,c.sw)+'<span>'+esc(c.label)+'</span>':'<span class="ph">'+esc(placeholder||'Select')+'</span>')+'<i></i></button><div class="bd-dd-m" role="listbox">';
+ var h='<div class="bd-dd" data-dd="'+field+'"><button type="button" class="bd-dd-b" aria-haspopup="listbox" aria-expanded="false">'+(c?thumb(c,c.sw)+'<span>'+esc(c.label)+'</span>':'<span class="ph">'+esc(placeholder||'Select')+'</span>')+'<i></i></button><div class="bd-dd-m" role="listbox" data-lenis-prevent>';
  var g='';items.forEach(function(i){if(i.group&&i.group!==g){g=i.group;h+='<div class="bd-dd-g">'+esc(g)+'</div>'}h+='<button type="button" role="option" class="bd-dd-i'+(i.v===cur?' on':'')+'" data-f="'+field+'" data-v="'+esc(i.v)+'">'+thumb(i,i.sw)+'<span><b>'+esc(i.label)+'</b>'+(i.sub?'<small>'+esc(i.sub)+'</small>':'')+'</span></button>'});
  return h+'</div></div>'}
 function field(label,inner,cls){return '<div class="bd-f'+(cls?' '+cls:'')+'"><span class="bd-fl">'+esc(label)+'</span>'+inner+'</div>'}
@@ -6831,7 +6833,7 @@ function setField(f,v){
 function go(i){var st=steps();if(i<0||i>=st.length||!canGo(i))return;S.step=i;track('step',{step:st[i][0]});render();try{var tgt=innerWidth<700?root.querySelector('.bd-railw'):innerWidth<1000?root.querySelector('.bd-left'):(root.querySelector('.bd-railw')||root.querySelector('.bd-top'));if(tgt&&(innerWidth<1000||root.querySelector('.bd-top').getBoundingClientRect().top<80))tgt.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 function next(){var iss=issues(),cur=steps()[S.step][0];if(iss.length&&(cur==='cb'||cur==='base'||cur==='ins')){modals().innerHTML=issueHTML(iss);return}go(S.step+1)}
 function closeDD(){root.querySelectorAll('.bd-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('.bd-dd-b').setAttribute('aria-expanded','false')})}
-function modals(){var m=document.getElementById('bdModals');if(!m){m=document.createElement('div');m.id='bdModals';m.className='bd';document.body.appendChild(m);m.addEventListener('click',onClick);m.addEventListener('input',onInput)}if(!root||!document.body.contains(root))m.innerHTML='';return m}
+function modals(){var m=document.getElementById('bdModals');if(!m){m=document.createElement('div');m.id='bdModals';m.className='bd';m.setAttribute('data-lenis-prevent','');document.body.appendChild(m);m.addEventListener('click',onClick);m.addEventListener('input',onInput)}if(!root||!document.body.contains(root))m.innerHTML='';return m}
 function onClick(e){
   var t=e.target;
   var db=t.closest('.bd-dd-b');if(db){var d=db.parentElement,open=d.classList.contains('open');closeDD();if(!open){d.classList.add('open');db.setAttribute('aria-expanded','true')}return}

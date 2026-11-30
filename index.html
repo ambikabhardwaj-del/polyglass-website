@@ -1426,6 +1426,8 @@ html.pg-phone #view .v-card .v-tile .v-noimg{position:absolute;left:0;right:0;to
 .bd-tog button[aria-pressed="true"]{background:var(--ink);color:#fff}
 @media (prefers-reduced-motion:reduce){.bd-layer{transition:none}.bd-layer.bd-in{animation:none}}
 /* review and send */
+.bd-fold:not(.open) .bd-more{display:none}.bd-foldb{display:block;width:100%;border:0;border-top:1px solid var(--bd-line);background:rgba(0,106,108,.04);font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding:11px;cursor:pointer}.bd-foldb:hover{background:rgba(0,106,108,.09)}
+
 .bd-dr td:first-child{width:56%}.bd-mono{font-family:var(--mono,ui-monospace,monospace);font-size:.76rem;white-space:nowrap}.bd-dim{color:rgba(0,106,108,.45)}
 
 .bd-tblw{overflow-x:auto;border:1.5px solid var(--bd-line);border-radius:14px;background:#fff;margin-top:12px}
@@ -1481,7 +1483,7 @@ html.pg-phone #view .v-card .v-tile .v-noimg{position:absolute;left:0;right:0;to
 #bdPrint{display:none}
 @media print{html.bd-printing,html.bd-printing body{background:#fff!important}html.bd-printing body>*:not(#bdPrint){display:none!important}html.bd-printing #bdPrint{display:block;color:#0b2f30;font-family:var(--body);font-size:11pt}
  .bd-pk-cover{page-break-after:always;padding:30mm 0 0}.bd-pk-brand{font-family:var(--disp);font-weight:700;letter-spacing:.22em;font-size:14pt;color:#006A6C}.bd-pk h1{font-family:var(--disp);text-transform:uppercase;font-size:30pt;line-height:1;margin:8mm 0 4mm}.bd-pk-sub{font-size:13pt;margin:0 0 10mm}.bd-pk-meta{max-width:120mm}
- .bd-pk-art{page-break-inside:avoid;margin:0 0 8mm}.bd-pk-art .bd-svg{max-height:120mm}.bd-pk .bd-sec{page-break-inside:avoid;margin-top:8mm}.bd-pk h3{font-family:var(--disp);text-transform:uppercase;font-size:14pt;margin:0 0 3mm}.bd-pk .bd-tbl{font-size:9.5pt}.bd-pk .bd-tblw{border:1px solid #bbb;border-radius:0}.bd-pk .bd-chips a,.bd-pk .bd-chips span{display:block;background:none;padding:1mm 0;font-size:9.5pt}.bd-pk .bd-dr a{color:#006A6C;text-decoration:underline}.bd-pk a{color:#006A6C;text-decoration:none}.bd-pk .bd-fine{font-size:9pt;color:#555}
+ .bd-pk-art{page-break-inside:avoid;margin:0 0 8mm}.bd-pk-art .bd-svg{max-height:120mm}.bd-pk .bd-sec{page-break-inside:avoid;margin-top:8mm}.bd-pk h3{font-family:var(--disp);text-transform:uppercase;font-size:14pt;margin:0 0 3mm}.bd-pk .bd-tbl{font-size:9.5pt}.bd-pk .bd-tblw{border:1px solid #bbb;border-radius:0}.bd-pk .bd-chips a,.bd-pk .bd-chips span{display:block;background:none;padding:1mm 0;font-size:9.5pt}.bd-pk .bd-dr a{color:#006A6C;text-decoration:underline}.bd-pk .bd-more{display:table-row!important}.bd-pk .bd-foldb{display:none}.bd-pk a{color:#006A6C;text-decoration:none}.bd-pk .bd-fine{font-size:9pt;color:#555}
  header,.v-tail,.bd-railw,.bd-nav,.bd-tog,.bd-hd button,#play,.rail{display:none!important}.bd-top{grid-template-columns:1fr}.bd-stage{position:static;border:0;box-shadow:none}.view{position:static!important;height:auto!important;overflow:visible!important}}
 /* header: eight tabs */
 @media (min-width:1001px) and (max-width:1120px){.navpill{gap:0}.navpill .nv>a{padding:8px 7px;font-size:.82rem!important;letter-spacing:.04em}.hdr-rep{white-space:nowrap}}
@@ -6614,7 +6616,7 @@ function reviewOther(){var L=layers(),st=steps(),h=head(st.length-1,'Review','Ev
  else{h+='<div class="bd-sec"><h3>Warranty</h3><p class="bd-p">'+esc(S.term)+'-year '+esc(S.type)+' warranty, steep slope. The roof covering (tile, metal or shingles) is by others.</p></div>'}
  h+='<div class="bd-sec"><h3>Share this system</h3><p class="bd-p">Copy a link that reopens this exact configuration.</p><button type="button" class="bd-btn ghost sm" data-act="share">Copy link</button> <button type="button" class="bd-btn ghost sm" data-act="print">Download package (PDF)</button> <button type="button" class="bd-btn ghost sm" data-act="cmp-save">Save for comparison</button></div>';
  return h}
-function drawTable(rows){return '<div class="bd-tblw"><table class="bd-tbl bd-dr"><thead><tr><th>Detail</th><th>Drawing</th><th>File</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.l)+'</td><td class="bd-mono">'+esc(r.n)+'</td><td>'+(r.f?'<a href="'+esc(r.f)+'" target="_blank" rel="noopener">Open PDF</a>':'<span class="bd-dim">Not published online</span>')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function drawTable(rows){var N=6,more=rows.length>N;return '<div class="bd-tblw bd-fold'+(more?'':' open')+'"><table class="bd-tbl bd-dr"><thead><tr><th>Detail</th><th>Drawing</th><th>File</th></tr></thead><tbody>'+rows.map(function(r,i){return '<tr'+(i>=N?' class="bd-more"':'')+'><td>'+esc(r.l)+'</td><td class="bd-mono">'+esc(r.n)+'</td><td>'+(r.f?'<a href="'+esc(r.f)+'" target="_blank" rel="noopener">Open PDF</a>':'<span class="bd-dim">Not published online</span>')+'</td></tr>'}).join('')+'</tbody></table>'+(more?'<button type="button" class="bd-foldb" data-act="fold" data-n="'+rows.length+'">Show all '+rows.length+' drawings</button>':'')+'</div>'}
 function packageHTML(){var L=layers(),docs=[],seen={};
  function add(kind,name,href){if(!href||seen[href])return;seen[href]=1;docs.push([kind,name,href])}
  L.forEach(function(l){var p=prod(l.name);if(p.slug){var d=pdocs(p.slug);if(d.pds)add('Product data sheet',l.name,d.pds);if(d.sds)add('Safety data sheet',l.name,d.sds)}});
@@ -6692,6 +6694,7 @@ function onClick(e){
    else if(act==='cfg-close'){S.configured=true;render()}
    else if(act==='cfg-open'){S.configured=false;render()}
    else if(act==='cmp-save'){var list=cmpList().filter(function(c){return c.label!==(S.name||'')||!S.name});if(list.length>=3)list.shift();list.push(cmpSnapshot());cmpSave(list);a.textContent='Saved ('+list.length+' of 3)';var cn2=root.querySelector('.bd-cmp-n');if(cn2)cn2.textContent='('+list.length+')'}
+   else if(act==='fold'){var fw=a.closest('.bd-fold');fw.classList.toggle('open');a.textContent=fw.classList.contains('open')?'Show fewer':'Show all '+a.dataset.n+' drawings'}
    else if(act==='cmp-show'){modals().innerHTML=compareHTML()}
    else if(act==='cmp-close'){var mc=modals().querySelector('#bdCompare');mc&&mc.remove()}
    else if(act==='cmp-del'){cmpSave(cmpList().filter(function(c){return String(c.id)!==a.dataset.id}));modals().innerHTML=compareHTML();render()}

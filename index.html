@@ -1337,7 +1337,7 @@ html.pg-phone #view .v-card .v-tile .v-noimg{position:absolute;left:0;right:0;to
 .bd-rail li.cur button i{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px rgba(0,106,108,.15)}
 /* layout */
 .bd-top.wide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.bd-top{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);align-items:start}
+.bd-top,.bd-railw{scroll-margin-top:84px}.bd-top{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);align-items:start}
 .bd-left{min-width:0}
 .bd-ctl{min-height:380px}
 .bd-st{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1;margin:2px 0 10px}
@@ -6735,7 +6735,7 @@ function setField(f,v){
  else S[f]=v;
  if(S.step>firstBlocked())S.step=firstBlocked();
  S.sent=false;render()}
-function go(i){var st=steps();if(i<0||i>=st.length||!canGo(i))return;S.step=i;track('step',{step:st[i][0]});render();if(innerWidth<1000)try{root.querySelector('.bd-left').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function go(i){var st=steps();if(i<0||i>=st.length||!canGo(i))return;S.step=i;track('step',{step:st[i][0]});render();try{var tgt=innerWidth<1000?root.querySelector('.bd-left'):(root.querySelector('.bd-railw')||root.querySelector('.bd-top'));if(tgt&&(innerWidth<1000||root.querySelector('.bd-top').getBoundingClientRect().top<80))tgt.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 function next(){var iss=issues(),cur=steps()[S.step][0];if(iss.length&&(cur==='cb'||cur==='base'||cur==='ins')){modals().innerHTML=issueHTML(iss);return}go(S.step+1)}
 function closeDD(){root.querySelectorAll('.bd-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('.bd-dd-b').setAttribute('aria-expanded','false')})}
 function modals(){var m=document.getElementById('bdModals');if(!m){m=document.createElement('div');m.id='bdModals';m.className='bd';document.body.appendChild(m);m.addEventListener('click',onClick);m.addEventListener('input',onInput)}if(!root||!document.body.contains(root))m.innerHTML='';return m}

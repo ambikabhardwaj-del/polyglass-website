@@ -1642,6 +1642,9 @@ html.bd-printing .bd[data-style="E"] .bd-layer{filter:none}
  .bd-pk-sp{height:14mm}
  .bd-pk-cover{padding-top:16mm}
 }
+
+/* page behind a pop-up does not scroll */
+html.bd-lock #view{overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -6843,7 +6846,9 @@ function issueHTML(list){return '<div class="bd-modal" id="bdIssue" role="dialog
 
 /* ---------- shell and events ---------- */
 var root=null;
-function render(){
+function toTop(){try{var v=document.getElementById('view'),r=root.querySelector('.bd-hd')||root;var y=r.getBoundingClientRect().top+(v?v.scrollTop:scrollY)-90;if(v&&v.scrollHeight>v.clientHeight)v.scrollTo({top:Math.max(0,y),behavior:'auto'});else scrollTo(0,Math.max(0,y))}catch(e){}}
+function lockBg(){try{document.documentElement.classList.toggle('bd-lock',!!document.querySelector('#bdModals .bd-modal'))}catch(e){}}
+function render(){setTimeout(lockBg,0);
  if(!root)return;var st=steps();if(S.step>=st.length)S.step=st.length-1;var cur=st[S.step][0],fb=firstBlocked(),iss=issues();
  var rail='<div class="bd-railcap"><span>Step '+(S.step+1)+' of '+st.length+'</span><b>'+esc(st[S.step][1])+'</b><i style="--p:'+Math.round((S.step+1)/st.length*100)+'%"></i></div><ol class="bd-rail">'+st.map(function(s,i){var done=i<S.step&&stepOk(s[0]);return '<li class="'+(i===S.step?'cur':'')+(done?' done':'')+(i<=S.step?' reached':'')+'"><button type="button" data-go="'+i+'"'+(canGo(i)?'':' disabled')+'><i>'+(i+1)+'</i><span>'+s[1]+'</span></button></li>'}).join('')+'</ol>';
  var panel='<div class="bd-ctl">'+PANELS[cur]()+(iss.length&&cur!=='review'&&cur!=='send'?'<div class="bd-note block"><b>Design issue.</b> '+esc(iss[0].text)+' <button type="button" class="bd-link" data-go="'+stepIndex(iss[0].step)+'">Go to '+esc(STEP_LABELS[iss[0].step])+'</button></div>':'')+'</div><div class="bd-nav">'+(S.step>0?'<button type="button" class="bd-btn ghost" data-go="'+(S.step-1)+'">Back</button>':'')+'<button type="button" class="bd-btn ghost" data-act="reset">Reset</button>'+(S.step<st.length-1?'<button type="button" class="bd-btn" data-act="next"'+(stepOk(cur)?'':' disabled')+'>Next</button>':'')+'</div>';
@@ -6884,11 +6889,11 @@ function onClick(e){
   var di=t.closest('.bd-dd-i');if(di){closeDD();setField(di.dataset.f,di.dataset.v);return}
   if(!t.closest('.bd-dd'))closeDD();
   var a=t.closest('[data-act]');
-  if(a){var act=a.dataset.act;
+  if(a){var act=a.dataset.act;setTimeout(lockBg,30);
    if(act==='next')next();
    else if(act==='reset')reset();
-   else if(act==='cfg-ok'){S.configured=true;render()}
-   else if(act==='cfg-close'){S.configured=true;render()}
+   else if(act==='cfg-ok'){S.configured=true;render();toTop()}
+   else if(act==='cfg-close'){S.configured=true;render();toTop()}
    else if(act==='cfg-open'){S.configured=false;render()}
    else if(act==='cmp-save'){var list=cmpList().filter(function(c){return c.label!==(S.name||'')||!S.name});if(list.length>=3)list.shift();list.push(cmpSnapshot());cmpSave(list);a.textContent='Saved ('+list.length+' of 3)';var cn2=root.querySelector('.bd-cmp-n');if(cn2)cn2.textContent='('+list.length+')'}
    else if(act==='fold'){var fw=a.closest('.bd-fold');fw.classList.toggle('open');a.textContent=fw.classList.contains('open')?'Show fewer':'Show all '+a.dataset.n+' drawings'}

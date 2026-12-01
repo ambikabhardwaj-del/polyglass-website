@@ -6522,7 +6522,12 @@ var PARTS={
   if(o.laylines){for(var j=0;j<n;j++){s+=PARTS.line(j/n+.08,0,j/n+.08,1,z+t,'rgba(255,255,255,.35)',.6,'stroke-dasharray="4 3"');s+=PARTS.line(j/n+.17,0,j/n+.17,1,z+t,'rgba(255,255,255,.35)',.6,'stroke-dasharray="4 3"')}}
   if(o.granules)s+=PARTS.dots(z+t,o.white?520:420,21,o.white?'rgba(0,0,0,.08)':'rgba(0,0,0,.32)',.75)+PARTS.dots(z+t,260,33,'rgba(255,255,255,.5)',.6);
   if(o.weld)for(var k=1;k<n;k++){for(var q=.08;q<1;q+=.14){var a=P(k/n,q,z+t),b=P(k/n+.02,q+.03,z+t);s+='<path d="M'+pt(a)+' l-2.6,0 l1.3,-4.2 z" fill="#F7941D" opacity=".95"/>'}}
-  if(o.film){var f=[P(.78,.9,z+t),P(1,.9,z+t),P(1.02,.78,z+t+6),P(.8,.78,z+t+6)];s+=quad(f,'#eef4f4','stroke="rgba(0,80,82,.35)" stroke-width=".6" opacity=".95"')}
+  if(o.film){/* corner of the sheet peeled up, showing the release film on its underside */
+   var zt=z+t,A=P(.87,1,zt),B=P(1,1,zt),C=P(1,.83,zt),T=P(.85,.86,zt+8),m1=P(.87,.94,zt+9),m2=P(.95,.84,zt+8.5),k1=P(.93,1,zt+3),k2=P(1,.91,zt+3);
+   s+='<path d="M'+pt(A)+' L'+pt(B)+' L'+pt(C)+' Z" fill="rgba(0,0,0,.30)"/>';
+   
+   s+='<path d="M'+pt(A)+' C'+pt(k1)+' '+pt(m1)+' '+pt(T)+' C'+pt(m2)+' '+pt(k2)+' '+pt(C)+' Z" fill="url(#bdFilm)" stroke="rgba(0,70,72,.45)" stroke-width=".7"/>';
+   s+='<path d="M'+pt(A)+' C'+pt(k1)+' '+pt(m1)+' '+pt(T)+'" fill="none" stroke="rgba(255,255,255,.9)" stroke-width=".9"/>'}
   if(o.roll!==false)s+=PARTS.roll(z+t,o.rollColor||c,o.rollFill);
   return s},
  /* a part-unrolled roll lying across the far edge */
@@ -6602,7 +6607,7 @@ function drawStack(forPrint){
   '<linearGradient id="bdRollBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".5" stop-color="rgba(0,0,0,.05)"/><stop offset="1" stop-color="rgba(0,0,0,.4)"/></linearGradient>'+
   '<pattern id="bdDimple" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2" fill="rgba(255,255,255,.18)"/></pattern>'+
   '<radialGradient id="bdPlate" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#aeb6bc"/></radialGradient>'+
-  '<filter id="bdBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>'+
+  '<linearGradient id="bdFilm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6eef0"/><stop offset="1" stop-color="#b9c8cc"/></linearGradient>'+'<filter id="bdBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>'+
   '<filter id="bdSoft" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#00282a" flood-opacity=".35"/></filter>'+
   '<filter id="bdGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0"/></filter>'+
   '<filter id="bdBlotch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>'+

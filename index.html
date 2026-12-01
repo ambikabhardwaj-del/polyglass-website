@@ -1655,10 +1655,10 @@ html.bd-lock #view{overflow:hidden!important}
 
 /* homepage invitation to the configurator */
 .bd-promo{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,40,41,.32);backdrop-filter:blur(2px);animation:bdFade .3s ease both}
-.bd-promo-c{position:relative;width:min(780px,100%);display:grid;grid-template-columns:300px 1fr;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 30% 25%,#0b4a4c,#032425 75%);color:#fff;box-shadow:0 50px 100px -30px rgba(0,20,21,.7);animation:bdPop .4s cubic-bezier(.2,.8,.2,1) both}
-.bd-promo-art{display:grid;place-items:center;padding:28px 10px 28px 24px}
-.bd-promo-art svg{width:100%;height:auto;max-width:260px}
-.bd-promo-t{padding:38px 40px 34px 18px}
+.bd-promo-c{position:relative;width:min(820px,100%);display:grid;grid-template-columns:340px 1fr;align-items:center;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 30% 25%,#0b4a4c,#032425 75%);color:#fff;box-shadow:0 50px 100px -30px rgba(0,20,21,.7);animation:bdPop .4s cubic-bezier(.2,.8,.2,1) both}
+.bd-promo-art{display:grid;place-items:center;padding:24px 0 24px 22px}
+.bd-promo-art img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);mask-composite:intersect}
+.bd-promo-t{padding:38px 40px 34px 22px}
 .bd-promo-t .k{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#F7941D}
 .bd-promo-t h3{font-family:var(--disp);text-transform:uppercase;font-weight:700;font-size:2.3rem;line-height:.95;margin:10px 0 14px;color:#fff;letter-spacing:.01em}
 .bd-promo-t p{margin:0 0 22px;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,.78)}
@@ -1672,7 +1672,7 @@ html.bd-lock #view{overflow:hidden!important}
 @media (max-width:700px){
  .bd-promo{place-items:end stretch;padding:0}
  .bd-promo-c{grid-template-columns:1fr;border-radius:22px 22px 0 0}
- .bd-promo-art{padding:22px 40px 0}.bd-promo-art svg{max-width:220px}
+ .bd-promo-art{padding:18px 18px 0}
  .bd-promo-t{padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
  .bd-promo-t h3{font-size:1.9rem}
  .bd-promo-a{display:grid;grid-template-columns:1fr}.bd-promo-a .bd-btn{width:100%}
@@ -6979,13 +6979,9 @@ window.__pgBuild=function(container){
  function mark(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
  function close(){var el=document.getElementById('bdPromo');if(el)el.remove();try{window.__lenis&&window.__lenis.start()}catch(e){}removeEventListener('keydown',esc)}
  function esc(e){if(e.key==='Escape')close()}
- function art(){var L=[['#7d8a8f','#5d686c'],['#2a3233','#171c1d'],['#d9cfb4','#b7ad92'],['#e6c97a','#c3a65c'],['#2a3233','#171c1d'],['#c9d0d4','#9aa4ab']],s='',w=200,d=60,x=30;
-  for(var i=0;i<L.length;i++){var y=172-i*21,c=L[L.length-1-i];
-   s+='<g style="animation:bdPromoIn .5s '+(i*70)+'ms cubic-bezier(.2,.8,.2,1) both"><polygon points="'+x+','+(y)+' '+(x+w*.55)+','+(y-d*.5)+' '+(x+w)+','+(y-d*.15)+' '+(x+w*.45)+','+(y+d*.35)+'" fill="'+c[0]+'"/><polygon points="'+x+','+y+' '+(x+w*.45)+','+(y+d*.35)+' '+(x+w*.45)+','+(y+d*.35+8)+' '+x+','+(y+8)+'" fill="'+c[1]+'"/><polygon points="'+(x+w*.45)+','+(y+d*.35)+' '+(x+w)+','+(y-d*.15)+' '+(x+w)+','+(y-d*.15+8)+' '+(x+w*.45)+','+(y+d*.35+8)+'" fill="'+c[1]+'" opacity=".8"/></g>'}
-  return '<svg viewBox="20 30 220 200" aria-hidden="true"><ellipse cx="130" cy="214" rx="95" ry="12" fill="rgba(0,0,0,.35)"/>'+s+'</svg>'}
  function show(){if(!onHome()||seen()||document.getElementById('bdPromo'))return;mark();
   var el=document.createElement('div');el.id='bdPromo';el.className='bd bd-promo';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','bdPromoT');el.setAttribute('data-lenis-prevent','');
-  el.innerHTML='<div class="bd-promo-c"><button type="button" class="bd-promo-x" aria-label="Close">×</button><div class="bd-promo-art">'+art()+'</div><div class="bd-promo-t"><span class="k">Build a system</span><h3 id="bdPromoT">Know what you need?</h3><p>Configure a Polyglass roofing or waterproofing system step by step, watch the assembly build up layer by layer, and download the full package.</p><div class="bd-promo-a"><a class="bd-btn" href="#/build" data-go="1">Start configuring</a><button type="button" class="bd-btn ghost" data-close="1">Explore the site first</button></div></div></div>';
+  el.innerHTML='<div class="bd-promo-c"><button type="button" class="bd-promo-x" aria-label="Close">×</button><div class="bd-promo-art"><img src="img/pg-assembly.webp" alt="A Polyglass roof assembly shown layer by layer: steel deck, vapor retarder, insulation, cover board, base sheet and cap sheet" width="820" height="516" loading="eager"></div><div class="bd-promo-t"><span class="k">Build a system</span><h3 id="bdPromoT">Know what you need?</h3><p>Configure a Polyglass roofing or waterproofing system step by step, watch the assembly build up layer by layer, and download the full package.</p><div class="bd-promo-a"><a class="bd-btn" href="#/build" data-go="1">Start configuring</a><button type="button" class="bd-btn ghost" data-close="1">Explore the site first</button></div></div></div>';
   document.body.appendChild(el);try{window.__lenis&&window.__lenis.stop()}catch(e){}addEventListener('keydown',esc);
   el.addEventListener('click',function(e){if(e.target===el||e.target.closest('.bd-promo-x')||e.target.closest('[data-close]'))close();else if(e.target.closest('[data-go]'))setTimeout(close,0)});
   try{track('promo_show',{})}catch(e){}}

@@ -1633,6 +1633,15 @@ html.bd-printing .bd[data-style="E"] .bd-layer{filter:none}
 
 .bd-slope{margin-top:24px}.bd-slope .bd-cf{gap:9px}
 @media (max-width:700px){.bd-slope{margin-top:20px}}
+
+/* print: no animation, no browser header/footer (page margin 0), our own margins on every page */
+@media print{
+ html.bd-printing *,html.bd-printing *::before,html.bd-printing *::after{animation:none!important;transition:none!important}
+ html.bd-printing #bdPrint{padding:0 15mm}
+ .bd-pk-pg{width:100%;border-collapse:collapse}.bd-pk-pg>thead>tr>td,.bd-pk-pg>tfoot>tr>td,.bd-pk-pg>tbody>tr>td{padding:0;border:0}
+ .bd-pk-sp{height:14mm}
+ .bd-pk-cover{padding-top:16mm}
+}
 </style>
 </head>
 <body>
@@ -6615,7 +6624,7 @@ function drawStack(forPrint){
   else if(l.board)body+=PARTS.boards(zb,l.t,l.color,{print:l.print,printColor:l.printColor,topFill:l.topFill});
   else if(l.sheet)body+=PARTS.sheet(zb,l.t,l.color,{laylines:l.laylines,granules:l.granules,white:l.white,weld:l.moa==='Heat Weld',film:l.film!=null?l.film:l.moa==='Self Adhered',roll:!l.noRoll});
   if(l.moa==='Mechanically Attached'&&l.fastDraw!==false)fastGrid().forEach(function(p){body+=PARTS.fastener(p[0],p[1],zb+l.t+.4,S.exploded?l.t+7:0)});
-  var off=-(i*gap),isNew=!drawnIds[l.id];newIds[l.id]=1;
+  var off=-(i*gap),isNew=!forPrint&&!drawnIds[l.id];newIds[l.id]=1;
   if(FX&&(ST==='A'||ST==='C'||ST==='E')){var cid='bdcp'+i,tex=l.k==='deck'?'bdBlotch':(l.sheet?'bdGrain':'bdBlotch');body='<clipPath id="'+cid+'"><polygon points="'+topPoly(zb+l.t)+'"/></clipPath>'+body+'<g clip-path="url(#'+cid+')" style="mix-blend-mode:multiply"><rect x="-1000" y="-1000" width="3000" height="3000" filter="url(#'+tex+')" opacity="'+(l.sheet?.28:.2)+'"/></g><polygon points="'+topPoly(zb+l.t)+'" fill="url(#bdSheen)"/>'}
   if(ST==='B'){body+='<polygon points="'+frontPoly(zb,l.t)+'" fill="'+shade(l.color||'#888',.55)+'" stroke="#1d2a2b" stroke-width=".8"/><polygon points="'+frontPoly(zb,l.t)+'" fill="url(#'+(l.sheet?'bdHatch2':'bdHatch')+')" opacity=".35"/>'}
   if(ST==='D'){body+='<polygon points="'+frontPoly(zb,l.t)+'" fill="url(#'+(l.sheet?'bdHatch2':'bdHatch')+')"/>'}
@@ -6623,7 +6632,7 @@ function drawStack(forPrint){
   gs.push('<g class="bd-layer'+(isNew?' bd-in':'')+'" data-k="'+l.k+'" data-i="'+i+'"'+flt+' style="transform:translateY('+off+'px);animation-delay:'+(isNew?Math.min(i,4)*60:0)+'ms">'+body+'</g>');
   var a=P(0,1,zb+l.t/2);labels.push({x:a[0],y:a[1]+off,l:l,i:i});
   z+=l.t+1});
- drawnIds=newIds;
+ if(!forPrint)drawnIds=newIds;
  /* labels: a tidy right-aligned column on the left, one leader per layer */
  var lx=V.cx-V.wn/2-26,rows=labels.slice().sort(function(a,b){return a.y-b.y}),ly=[],card=ST==='E',key=card&&phone&&FX,sp=key?24:card?(phone?40:36):(phone?30:26),fs=phone?13:11,fs2=phone?11:9.5,cw=card?(phone?196:236):0,ch=card?32:0;
  rows.forEach(function(r,i){var y=r.y;if(i&&y<ly[i-1]+sp)y=ly[i-1]+sp;ly.push(y)});
@@ -6638,12 +6647,12 @@ function drawStack(forPrint){
    '<text x="'+(cx0+32).toFixed(1)+'" y="'+(ly[i]-2).toFixed(1)+'"><tspan class="n" style="font-size:'+fs+'px">'+esc(nm)+'</tspan><tspan class="s" x="'+(cx0+32).toFixed(1)+'" dy="'+(fs2+2)+'" style="font-size:'+fs2+'px">'+esc(short)+'</tspan></text></g>';return}
   labs+='<polyline class="bd-lead" data-i="'+r.i+'" points="'+(lx+6).toFixed(1)+','+ly[i].toFixed(1)+' '+(lx+14).toFixed(1)+','+ly[i].toFixed(1)+' '+r.x.toFixed(1)+','+r.y.toFixed(1)+'"/><circle class="bd-leadp" data-i="'+r.i+'" cx="'+r.x.toFixed(1)+'" cy="'+r.y.toFixed(1)+'" r="2"/>'+
   '<text class="bd-lbl" data-i="'+r.i+'" data-k="'+r.l.k+'" x="'+lx.toFixed(1)+'" y="'+(ly[i]-1).toFixed(1)+'" text-anchor="end"><tspan class="n" style="font-size:'+fs+'px">'+esc(r.l.name)+'</tspan><tspan class="s" x="'+lx.toFixed(1)+'" dy="'+(fs+1)+'" style="font-size:'+fs2+'px">'+esc(r.l.role+(r.l.sub?', '+r.l.sub:''))+'</tspan></text>'});
- var top=Math.min.apply(null,L.map(function(l,i){return -(l.t+ (i?L.slice(0,i).reduce(function(a,x){return a+x.t+1},0):0))-i*gap}))-26,bottom=V.dh+18,height=Math.max(bottom-top,(ly.length?ly[ly.length-1]+14:0)-top);
+ var top=Math.min.apply(null,L.map(function(l,i){return -(l.t+ (i?L.slice(0,i).reduce(function(a,x){return a+x.t+1},0):0))-i*gap}))-26,bottom=V.dh+18,height=Math.max(bottom-top,(ly.length?ly[ly.length-1]+(card&&!key?ch/2+6:14):0)-top);
  var lw=0;rows.forEach(function(r){lw=Math.max(lw,r.l.name.length*fs*.6,(r.l.role+', '+(r.l.sub||'')).length*fs2*.56)});if(card)lw=cw;if(key)lw=14;var minX=lx-lw-12,vb=minX.toFixed(1)+' '+top.toFixed(1)+' '+(V.cx+V.wn/2+24-minX).toFixed(1)+' '+height.toFixed(1);
  var sh=P(.5,.62,0);
  var bg=ST==='D'?'<rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#bdGrid)"/>':'';
  var refl=FX&&ST==='E'&&!phone?'<g mask="url(#bdReflM)" transform="translate(0 '+(2*(V.dh+2)).toFixed(1)+') scale(1 -1)" opacity=".55">'+gs.join('').replace(/class="bd-layer[^"]*"/g,'class="bd-refl"').replace(/ filter="url\(#bdGlow\)"/g,'')+'</g>':'';
- var shadow=ST==='E'&&FX?'':'<ellipse cx="'+sh[0].toFixed(1)+'" cy="'+(sh[1]+12).toFixed(1)+'" rx="'+(V.wn*.52).toFixed(1)+'" ry="'+(V.dh*.3).toFixed(1)+'" fill="rgba(0,60,62,.16)" filter="url(#bdBlur)"/>';
+ var shadow=(ST==='E'&&FX)||!FX?'':'<ellipse cx="'+sh[0].toFixed(1)+'" cy="'+(sh[1]+12).toFixed(1)+'" rx="'+(V.wn*.52).toFixed(1)+'" ry="'+(V.dh*.3).toFixed(1)+'" fill="rgba(0,60,62,.16)" filter="url(#bdBlur)"/>';
  if(ST==='E'&&FX&&!phone)height+=V.dh*.6;
  return '<svg class="bd-svg st-'+ST+'" viewBox="'+vb.replace(/ [\d.-]+$/,' '+height.toFixed(1))+'" role="img" aria-label="Roof assembly drawing">'+defs+bg+shadow+refl+gs.join('')+labs+'</svg>'+(keyH?'<ol class="bd-key">'+keyH+'</ol>':'')}
 
@@ -6799,7 +6808,8 @@ function reviewOther(){var L=layers(),st=steps(),h=head(st.length-1,'Review','Ev
  h+='<div class="bd-sec"><h3>Share this system</h3><p class="bd-p">Copy a link that reopens this exact configuration.</p><div class="bd-acts"><button type="button" class="bd-btn ghost sm" data-act="share">Copy link</button><button type="button" class="bd-btn ghost sm" data-act="print">Download package (PDF)</button><button type="button" class="bd-btn ghost sm" data-act="cmp-save">Save for comparison</button></div></div>';
  return h}
 function drawTable(rows){var N=6,more=rows.length>N;return '<div class="bd-tblw bd-fold'+(more?'':' open')+'"><table class="bd-tbl bd-dr"><thead><tr><th>Detail</th><th>Drawing</th><th>File</th></tr></thead><tbody>'+rows.map(function(r,i){return '<tr'+(i>=N?' class="bd-more"':'')+'><td>'+esc(r.l)+'</td><td class="bd-mono">'+esc(r.n)+'</td><td>'+(r.f?'<a href="'+esc(r.f)+'" target="_blank" rel="noopener">Open PDF</a>':'<span class="bd-dim">Not published online</span>')+'</td></tr>'}).join('')+'</tbody></table>'+(more?'<button type="button" class="bd-foldb" data-act="fold" data-n="'+rows.length+'">Show all '+rows.length+' drawings</button>':'')+'</div>'}
-function packageHTML(){var L=layers(),docs=[],seen={};
+function packageHTML(){return '<table class="bd-pk-pg"><thead><tr><td><div class="bd-pk-sp"></div></td></tr></thead><tfoot><tr><td><div class="bd-pk-sp"></div></td></tr></tfoot><tbody><tr><td>'+packageInner()+'</td></tr></tbody></table>'}
+function packageInner(){var L=layers(),docs=[],seen={};
  function add(kind,name,href){if(!href||seen[href])return;seen[href]=1;docs.push([kind,name,href])}
  L.forEach(function(l){var p=prod(l.name);if(p.slug){var d=pdocs(p.slug);if(d.pds)add('Product data sheet',l.name,d.pds);if(d.sds)add('Safety data sheet',l.name,d.sds)}});
  [S.insFast,S.cbFast,S.insFoam,S.cbFoam,S.edge,S.granules].forEach(function(sl){if(!sl)return;var d=pdocs(sl),p=pslug(sl);if(d.pds)add('Product data sheet',p.name,d.pds);if(d.sds)add('Safety data sheet',p.name,d.sds)});
@@ -6809,7 +6819,7 @@ function packageHTML(){var L=layers(),docs=[],seen={};
  return '<div class="bd-pk"><div class="bd-pk-cover"><div class="bd-pk-brand">POLYGLASS</div><h1>'+(S.form==='Waterproofing'?'Waterproofing':'Roof')+' system submittal package</h1><p class="bd-pk-sub">'+esc(S.name||'Untitled project')+(S.send.address?' · '+esc(S.send.address):'')+'</p><table class="bd-tbl bd-pk-meta"><tbody><tr><td>Prepared</td><td>'+when+'</td></tr>'+(S.send.company?'<tr><td>Company</td><td>'+esc(S.send.company)+'</td></tr>':'')+(S.send.name?'<tr><td>Contact</td><td>'+esc(S.send.name)+(S.send.email?', '+esc(S.send.email):'')+'</td></tr>':'')+'<tr><td>System</td><td>'+esc(S.form)+(S.form!=='Waterproofing'?', '+esc(S.job)+(S.slope?', slope '+esc(S.slope)+' in/ft':''):'')+'</td></tr><tr><td>Warranty</td><td>'+esc(S.form==='Waterproofing'?(S.wterm?S.wterm+'-year '+S.wtype:'See membrane'):S.term+'-year '+S.type)+'</td></tr></tbody></table></div>'+
   '<div class="bd-pk-art">'+drawStack(true)+'</div>'+rev+
   '<div class="bd-sec"><h3>Documents in this package ('+docs.length+')</h3><div class="bd-tblw"><table class="bd-tbl"><thead><tr><th>Document</th><th>Product</th><th>File</th></tr></thead><tbody>'+docs.map(function(d){return '<tr><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td><td><a href="'+esc(d[2])+'">'+esc(d[2].split('/').pop())+'</a></td></tr>'}).join('')+'</tbody></table></div><p class="bd-fine">Detail drawings and the warranty matrix are listed above with their file links. The sample warranty certificate is issued by Polyglass with the registered warranty.</p></div></div>'}
-function printPackage(){var el=document.getElementById('bdPrint');if(!el){el=document.createElement('div');el.id='bdPrint';el.className='bd';document.body.appendChild(el)}el.innerHTML=packageHTML();document.documentElement.classList.add('bd-printing');var done=function(){document.documentElement.classList.remove('bd-printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(function(){window.print()},150)}
+function printPackage(){var el=document.getElementById('bdPrint');if(!el){el=document.createElement('div');el.id='bdPrint';el.className='bd';document.body.appendChild(el)}el.innerHTML=packageHTML();document.documentElement.classList.add('bd-printing');var oldT=document.title,pc=document.createElement('style');pc.id='bdPageCss';pc.textContent='@page{margin:0}';document.head.appendChild(pc);document.title='Polyglass '+(S.form==='Waterproofing'?'waterproofing':'roof')+' system package'+(S.name?' - '+S.name:'');var done=function(){document.documentElement.classList.remove('bd-printing');document.title=oldT;try{pc.remove()}catch(e){}removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(function(){window.print()},150)}
 function summaryText(){var L=layers(),o=[];o.push('POLYGLASS '+(S.form==='Waterproofing'?'WATERPROOFING':'ROOF')+' SYSTEM SUMMARY');o.push('Project: '+(S.name||'(unnamed)')+(S.form==='Waterproofing'?'  |  '+S.wapp+' on '+S.wsub:'  |  Job: '+S.job+(S.slope?'  |  Slope: '+S.slope+' in/ft':'')+(S.height?'  |  Height: '+S.height+' ft':'')));o.push('Warranty: '+(S.form==='Waterproofing'?S.wterm+'-year '+S.wtype:S.term+'-year '+S.type+', '+S.form.toLowerCase()));o.push('');o.push('ASSEMBLY (top to bottom)');L.slice().reverse().forEach(function(l,i){o.push((L.length-i)+'. '+l.role+': '+l.name+(l.sub?' ('+l.sub+')':''))});o.push('');o.push('ACCESSORIES');
  [['Fastener',S.insFast||S.cbFast?pslug(S.insFast||S.cbFast).name:''],['Plates',S.insFast||S.cbFast?PLATE[1]:''],['Foam adhesive',S.insFoam||S.cbFoam?pslug(S.insFoam||S.cbFoam).name:''],['Flashing',S.flashing],['Primer',S.primer],['Cold adhesive',S.adhesive],['Cement',S.cement],['Edge metal',S.edge?pslug(S.edge).name:''],['Granules',S.granules?pslug(S.granules).name:'']].forEach(function(a){if(a[1])o.push('- '+a[0]+': '+a[1])});
  o.push('');o.push('Includes: '+Object.keys(S.send.inc).filter(function(k){return S.send.inc[k]}).join(', '));o.push('Prepared for: '+S.send.name+' <'+S.send.email+'>'+(S.send.company?', '+S.send.company:'')+(S.send.role?' ('+S.send.role+')':''));if(S.send.spec)o.push('Request: specification assistance');if(S.send.tech)o.push('Request: connect with Polyglass Technical Services, '+TECH.phone+', '+TECH.email);if(S.send.notes)o.push('Notes: '+S.send.notes);o.push('');return o.join('\n')}
